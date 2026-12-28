@@ -11,7 +11,7 @@ Automated high-signal PulseChain new-token monitor running on **GitHub Actions**
    - Tracks 18 LibertySwap ecosystem wallets plus silently discovered funded child EOAs (depth up to 2). Plain PLS transfers and funding do **not** alert — only actual token or contract deployments (direct or via any factory).
 
 ## Schedule & Notifications
-- **Schedule:** Every 5 minutes (`2-59/5 * * * *`, GitHub Actions' minimum scheduled interval, offset off `:00` to avoid queue spikes).
+- **Schedule:** Every 5 minutes (`*/5 * * * *`, GitHub Actions' minimum scheduled interval).
 - **Notifications:** Telegram alerts with direct PulseScan and PulseX links. State updates are committed automatically to `pulsechain_monitor_state.json` only when new tokens or wallet activity appear.
 
 ## Required Repository Secrets

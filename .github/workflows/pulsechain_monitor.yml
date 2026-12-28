@@ -2,8 +2,8 @@ name: PulseChain New-Token Monitor
 
 on:
   schedule:
-    # Every 5 minutes (GitHub Actions minimum schedule interval), offset off :00 to avoid queue spikes
-    - cron: '2-59/5 * * * *'
+    # Every 5 minutes (GitHub Actions minimum schedule interval)
+    - cron: '*/5 * * * *'
   workflow_dispatch:
     inputs:
       test_telegram:
