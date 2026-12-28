@@ -6139,7 +6139,7 @@
       "reason": "baseline ZKX/FUN spam/copycat flood"
     }
   },
-  "last_factory_tx": "0x8180848f603ebfea53e3db63a00e61b1b9831b278a9de5e9df0bf59641b89efc",
+  "last_factory_tx": "0x930c601e41e3203bbfbe1daf95b12938f5144e67886fcd1255f656f4d8758e00",
   "reported_tokens": {
     "0x01c38d9fbb799c21f1b597d2e0306b84181b6500": {
       "creation_tx": "0x4c222ec6932b77fe61fbd73f70e8be8a27d464aa47a709c6510199a8c9f0cb16",
