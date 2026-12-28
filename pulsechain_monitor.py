@@ -15,6 +15,7 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -288,34 +289,36 @@ def gather_token_candidates(state):
         "factory_matches": 0,
         "newest_factory_tx": None,
     }
+    lock = threading.Lock()
 
     def add_candidate(addr, name, symbol, source, matched_tokens, pre_meta=None):
         if not addr:
             return
         low = addr.lower()
         tags = sorted(set(matched_tokens or []))
-        existing = candidates.get(low)
-        if existing:
-            if source not in existing["sources"]:
-                existing["sources"].append(source)
-            existing["matched_tokens"] = sorted(
-                set(existing.get("matched_tokens") or []) | set(tags)
-            )
-            if not existing.get("name") and name:
-                existing["name"] = name
-            if not existing.get("symbol") and symbol:
-                existing["symbol"] = symbol
-            if pre_meta and not existing.get("pre_meta"):
-                existing["pre_meta"] = pre_meta
-        else:
-            candidates[low] = {
-                "address": addr,
-                "name": name or "",
-                "symbol": symbol or "",
-                "sources": [source],
-                "matched_tokens": tags,
-                "pre_meta": pre_meta,
-            }
+        with lock:
+            existing = candidates.get(low)
+            if existing:
+                if source not in existing["sources"]:
+                    existing["sources"].append(source)
+                existing["matched_tokens"] = sorted(
+                    set(existing.get("matched_tokens") or []) | set(tags)
+                )
+                if not existing.get("name") and name:
+                    existing["name"] = name
+                if not existing.get("symbol") and symbol:
+                    existing["symbol"] = symbol
+                if pre_meta and not existing.get("pre_meta"):
+                    existing["pre_meta"] = pre_meta
+            else:
+                candidates[low] = {
+                    "address": addr,
+                    "name": name or "",
+                    "symbol": symbol or "",
+                    "sources": [source],
+                    "matched_tokens": tags,
+                    "pre_meta": pre_meta,
+                }
 
     def walk_tokens_query(query, source_prefix, max_pages):
         base_params = {"q": query, "type": "ERC-20"}
@@ -324,7 +327,8 @@ def gather_token_candidates(state):
         for _ in range(max_pages):
             data = api_get("/tokens", params)
             items = data.get("items") or []
-            stats["tokens_scanned"] += len(items)
+            with lock:
+                stats["tokens_scanned"] += len(items)
             for it in items:
                 name = it.get("name") or ""
                 symbol = it.get("symbol") or ""
@@ -343,7 +347,8 @@ def gather_token_candidates(state):
             for _ in range(4):
                 data = api_get("/tokens", params)
                 items = data.get("items") or []
-                stats["tokens_scanned"] += len(items)
+                with lock:
+                    stats["tokens_scanned"] += len(items)
                 for it in items:
                     name = it.get("name") or ""
                     symbol = it.get("symbol") or ""
@@ -355,22 +360,13 @@ def gather_token_candidates(state):
                     break
                 params = {**asc_base, **asc_npp}
 
-    # 1. Full ERC-20 /tokens walks (no middle-holder blind spot)
-    walk_tokens_query("zkx", "tokens_zkx", 30)
-    walk_tokens_query("fun", "tokens_fun", 80)
-    walk_tokens_query("liberty fun", "tokens_libfun", 3)
-    walk_tokens_query("libertyfun", "tokens_libfun", 3)
-
-    # 2. /search queries
-    for query, source_name, max_pages in [
-        ("zkx", "search_zkx", 4),
-        ("fun", "search_fun", 2),
-    ]:
+    def walk_search_query(query, source_name, max_pages):
         params = {"q": query}
         for _ in range(max_pages):
             data = api_get("/search", params)
             items = data.get("items") or []
-            stats["search_scanned"] += len(items)
+            with lock:
+                stats["search_scanned"] += len(items)
             for it in items:
                 name = it.get("name") or ""
                 symbol = it.get("symbol") or ""
@@ -383,103 +379,122 @@ def gather_token_candidates(state):
                 break
             params = {"q": query, **npp}
 
-    # 3. Launchpad factory transactions (0x8e14...8670, method 0x209edd3b)
-    last_factory_tx = (state.get("last_factory_tx") or "").lower()
-    params = None
-    hit_stop = False
-    for _ in range(15):
-        data = api_get(f"/addresses/{LAUNCHPAD_FACTORY}/transactions", params)
-        items = data.get("items") or []
-        if not items:
-            break
-        for tx in items:
-            tx_hash = (tx.get("hash") or "").lower()
-            if stats["newest_factory_tx"] is None and tx_hash:
-                stats["newest_factory_tx"] = tx_hash
-            ts_norm = normalize_ts(tx.get("timestamp"))
-            if last_factory_tx and tx_hash == last_factory_tx:
-                hit_stop = True
+    def walk_factory():
+        # Launchpad factory transactions (0x8e14...8670, method 0x209edd3b)
+        last_factory_tx = (state.get("last_factory_tx") or "").lower()
+        params = None
+        hit_stop = False
+        for _ in range(15):
+            data = api_get(f"/addresses/{LAUNCHPAD_FACTORY}/transactions", params)
+            items = data.get("items") or []
+            if not items:
                 break
-            if ts_norm and ts_norm <= TOKEN_BASELINE_TS:
-                hit_stop = True
-                break
+            for tx in items:
+                tx_hash = (tx.get("hash") or "").lower()
+                with lock:
+                    if stats["newest_factory_tx"] is None and tx_hash:
+                        stats["newest_factory_tx"] = tx_hash
+                ts_norm = normalize_ts(tx.get("timestamp"))
+                if last_factory_tx and tx_hash == last_factory_tx:
+                    hit_stop = True
+                    break
+                if ts_norm and ts_norm <= TOKEN_BASELINE_TS:
+                    hit_stop = True
+                    break
 
-            stats["factory_txs_scanned"] += 1
-            method = (tx.get("method") or "").lower()
-            raw_input = tx.get("raw_input") or ""
-            if method == LAUNCHPAD_METHOD or raw_input.lower().startswith(LAUNCHPAD_METHOD):
-                d_name, d_sym, matched_tags = decode_factory_0x209edd3b(raw_input)
-                if matched_tags:
-                    stats["factory_matches"] += 1
-                    factory_tx_cache = state.setdefault("factory_tx_cache", {})
-                    tx_detail = factory_tx_cache.get(tx_hash)
-                    if not tx_detail:
-                        raw_detail = api_get(f"/transactions/{tx_hash}")
-                        tx_detail = {
-                            "timestamp": raw_detail.get("timestamp"),
-                            "from": {"hash": ((raw_detail.get("from") or {}).get("hash") or "")},
-                            "created_contract": (
-                                {"hash": (raw_detail["created_contract"] or {}).get("hash")}
-                                if raw_detail.get("created_contract")
-                                else None
-                            ),
-                            "token_transfers": [
-                                {
-                                    "from": {"hash": ((tt.get("from") or {}).get("hash") or "")},
-                                    "type": tt.get("type"),
-                                    "token": {
-                                        "address": (tt.get("token") or {}).get("address"),
-                                        "name": (tt.get("token") or {}).get("name"),
-                                        "symbol": (tt.get("token") or {}).get("symbol"),
-                                    },
-                                }
-                                for tt in (raw_detail.get("token_transfers") or [])
-                            ],
+                with lock:
+                    stats["factory_txs_scanned"] += 1
+                method = (tx.get("method") or "").lower()
+                raw_input = tx.get("raw_input") or ""
+                if method == LAUNCHPAD_METHOD or raw_input.lower().startswith(LAUNCHPAD_METHOD):
+                    d_name, d_sym, matched_tags = decode_factory_0x209edd3b(raw_input)
+                    if matched_tags:
+                        with lock:
+                            stats["factory_matches"] += 1
+                            factory_tx_cache = state.setdefault("factory_tx_cache", {})
+                            tx_detail = factory_tx_cache.get(tx_hash)
+                        if not tx_detail:
+                            raw_detail = api_get(f"/transactions/{tx_hash}")
+                            tx_detail = {
+                                "timestamp": raw_detail.get("timestamp"),
+                                "from": {"hash": ((raw_detail.get("from") or {}).get("hash") or "")},
+                                "created_contract": (
+                                    {"hash": (raw_detail["created_contract"] or {}).get("hash")}
+                                    if raw_detail.get("created_contract")
+                                    else None
+                                ),
+                                "token_transfers": [
+                                    {
+                                        "from": {"hash": ((tt.get("from") or {}).get("hash") or "")},
+                                        "type": tt.get("type"),
+                                        "token": {
+                                            "address": (tt.get("token") or {}).get("address"),
+                                            "name": (tt.get("token") or {}).get("name"),
+                                            "symbol": (tt.get("token") or {}).get("symbol"),
+                                        },
+                                    }
+                                    for tt in (raw_detail.get("token_transfers") or [])
+                                ],
+                            }
+                            with lock:
+                                state.setdefault("factory_tx_cache", {})[tx_hash] = tx_detail
+                        token_addr = None
+                        t_name = d_name
+                        t_sym = d_sym
+                        for tt in tx_detail.get("token_transfers") or []:
+                            tt_from = ((tt.get("from") or {}).get("hash") or "").lower()
+                            tt_type = (tt.get("type") or "").lower()
+                            tok = tt.get("token") or {}
+                            if tt_from == ZERO_ADDR or tt_type == "token_minting":
+                                token_addr = tok.get("address")
+                                t_name = tok.get("name") or t_name
+                                t_sym = tok.get("symbol") or t_sym
+                                break
+                        if not token_addr and tx_detail.get("created_contract"):
+                            token_addr = (tx_detail["created_contract"] or {}).get("hash")
+
+                        merged_tags = sorted(set(matched_tags) | set(match_watched_tokens(t_name, t_sym)))
+                        deployer = ((tx_detail.get("from") or tx.get("from") or {}).get("hash") or "")
+                        pre_meta = {
+                            "address": token_addr or f"factory-tx:{tx_hash}",
+                            "name": t_name,
+                            "symbol": t_sym,
+                            "creation_tx": tx_hash,
+                            "timestamp": normalize_ts(tx_detail.get("timestamp") or tx.get("timestamp")),
+                            "deployer": deployer,
+                            "deployment_type": f"factory ({LAUNCHPAD_FACTORY} / {LAUNCHPAD_METHOD})",
+                            "to": LAUNCHPAD_FACTORY,
+                            "method": LAUNCHPAD_METHOD,
+                            "source": "factory_calldata",
                         }
-                        factory_tx_cache[tx_hash] = tx_detail
-                    token_addr = None
-                    t_name = d_name
-                    t_sym = d_sym
-                    for tt in tx_detail.get("token_transfers") or []:
-                        tt_from = ((tt.get("from") or {}).get("hash") or "").lower()
-                        tt_type = (tt.get("type") or "").lower()
-                        tok = tt.get("token") or {}
-                        if tt_from == ZERO_ADDR or tt_type == "token_minting":
-                            token_addr = tok.get("address")
-                            t_name = tok.get("name") or t_name
-                            t_sym = tok.get("symbol") or t_sym
-                            break
-                    if not token_addr and tx_detail.get("created_contract"):
-                        token_addr = (tx_detail["created_contract"] or {}).get("hash")
+                        add_candidate(
+                            pre_meta["address"],
+                            t_name,
+                            t_sym,
+                            "factory_calldata",
+                            merged_tags,
+                            pre_meta=pre_meta,
+                        )
+            if hit_stop:
+                break
+            npp = data.get("next_page_params")
+            if not npp:
+                break
+            params = npp
 
-                    merged_tags = sorted(set(matched_tags) | set(match_watched_tokens(t_name, t_sym)))
-                    deployer = ((tx_detail.get("from") or tx.get("from") or {}).get("hash") or "")
-                    pre_meta = {
-                        "address": token_addr or f"factory-tx:{tx_hash}",
-                        "name": t_name,
-                        "symbol": t_sym,
-                        "creation_tx": tx_hash,
-                        "timestamp": normalize_ts(tx_detail.get("timestamp") or tx.get("timestamp")),
-                        "deployer": deployer,
-                        "deployment_type": f"factory ({LAUNCHPAD_FACTORY} / {LAUNCHPAD_METHOD})",
-                        "to": LAUNCHPAD_FACTORY,
-                        "method": LAUNCHPAD_METHOD,
-                        "source": "factory_calldata",
-                    }
-                    add_candidate(
-                        pre_meta["address"],
-                        t_name,
-                        t_sym,
-                        "factory_calldata",
-                        merged_tags,
-                        pre_meta=pre_meta,
-                    )
-        if hit_stop:
-            break
-        npp = data.get("next_page_params")
-        if not npp:
-            break
-        params = npp
+    tasks = [
+        (walk_tokens_query, ("zkx", "tokens_zkx", 30)),
+        (walk_tokens_query, ("fun", "tokens_fun", 80)),
+        (walk_tokens_query, ("liberty fun", "tokens_libfun", 3)),
+        (walk_tokens_query, ("libertyfun", "tokens_libfun", 3)),
+        (walk_search_query, ("zkx", "search_zkx", 4)),
+        (walk_search_query, ("fun", "search_fun", 2)),
+        (walk_factory, ()),
+    ]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:
+        futures = [ex.submit(fn, *args) for fn, args in tasks]
+        for fut in futures:
+            fut.result()
 
     return candidates, stats
 
@@ -745,7 +760,7 @@ def trace_deployer(deployer_addr, child_eoas, tx_cache):
     }
 
 
-def scan_wallet_for_creations(addr, label, baseline_tx, baseline_ts, watermark_tx, depth, child_map, new_children, seen_zkx_tokens, reported_creations, tx_cache):
+def scan_wallet_for_creations(addr, label, baseline_tx, baseline_ts, watermark_tx, depth, child_map, new_children, seen_zkx_tokens, reported_creations, tx_cache, first_page_cache=None):
     """Scan a single wallet (watched or child EOA) for token/contract creations only.
 
     Silently discovers outgoing PLS transfers to new EOA children (does NOT alert on funding).
@@ -758,7 +773,9 @@ def scan_wallet_for_creations(addr, label, baseline_tx, baseline_ts, watermark_t
     norm_base_ts = normalize_ts(baseline_ts) if use_ts_stop else ""
 
     for _ in range(2):
-        if params is None and addr in tx_cache:
+        if params is None and first_page_cache and addr in first_page_cache:
+            items, npp = first_page_cache[addr]
+        elif params is None and addr in tx_cache:
             items = tx_cache[addr]
             npp = None
         else:
@@ -1024,6 +1041,23 @@ def run_scan(state, update_cache_only=False, high_signal_only=True, mark_seen_mo
     new_wallet_creations = []
     discovered_children = {}
     new_watermarks = {}
+    first_page_cache = {}
+
+    prefetch_addrs = [
+        a
+        for a in list(WATCHED_WALLETS.keys())
+        + [ca for ca, ci in child_eoas.items() if ci.get("depth", 1) <= 2]
+        if a not in tx_cache
+    ]
+    if prefetch_addrs:
+        def _prefetch_wallet(w_addr):
+            data = api_get(f"/addresses/{w_addr}/transactions")
+            return w_addr, (data.get("items") or []), data.get("next_page_params")
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+            for w_addr, items, npp in ex.map(_prefetch_wallet, dict.fromkeys(prefetch_addrs)):
+                first_page_cache[w_addr] = (items, npp)
+                tx_cache[w_addr] = items
 
     for addr, meta in WATCHED_WALLETS.items():
         found, newest_tx = scan_wallet_for_creations(
@@ -1038,6 +1072,7 @@ def run_scan(state, update_cache_only=False, high_signal_only=True, mark_seen_mo
             seen_zkx_tokens=seen_tokens_map,
             reported_creations=reported_creations,
             tx_cache=tx_cache,
+            first_page_cache=first_page_cache,
         )
         new_wallet_creations.extend(found)
         if newest_tx:
@@ -1064,6 +1099,7 @@ def run_scan(state, update_cache_only=False, high_signal_only=True, mark_seen_mo
             seen_zkx_tokens=seen_tokens_map,
             reported_creations=reported_creations,
             tx_cache=tx_cache,
+            first_page_cache=first_page_cache,
         )
         new_wallet_creations.extend(found)
         if newest_tx:
@@ -1084,6 +1120,7 @@ def run_scan(state, update_cache_only=False, high_signal_only=True, mark_seen_mo
             seen_zkx_tokens=seen_tokens_map,
             reported_creations=reported_creations,
             tx_cache=tx_cache,
+            first_page_cache=first_page_cache,
         )
         new_wallet_creations.extend(found)
         if newest_tx:
