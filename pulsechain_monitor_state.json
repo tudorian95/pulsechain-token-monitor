@@ -7284,9 +7284,9 @@
       "reason": "Dec 21-25 baseline spam/copycat flood"
     },
     "0x6e707f2cf25f93e3ca14677b497fa804589f85f3": {
-      "added_at": "2026-12-25T20:06:07Z",
-      "count": 11,
-      "reason": "Dec 21-25 baseline spam/copycat flood"
+      "added_at": "2026-12-29T21:21:07Z",
+      "count": 12,
+      "reason": "repeat ZKX/FUN copycat deployer"
     },
     "0x7956619ec1cc502f4f65bf669fed02ffff731451": {
       "added_at": "2026-12-26T05:45:52Z",
@@ -9744,6 +9744,19 @@
       "signal_reason": "known/repeat ZKX copycat deployer",
       "symbol": "ZKX",
       "timestamp": "2026-12-23T03:21:25Z"
+    },
+    "0x6206d4993c12f5ab488954fd0be640d6c313e088": {
+      "creation_tx": "0x03c3498d1335abc9ca9ecc502be1c0d7eed4f24dabd63f4d217dbdb5be1a2d7b",
+      "deployer": "0x6E707F2CF25f93e3CA14677b497fA804589f85f3",
+      "high_signal": false,
+      "matched_tokens": [
+        "FUN"
+      ],
+      "name": "FUN",
+      "reported_at": "2026-12-29T21:21:07Z",
+      "signal_reason": "known/repeat ZKX/FUN copycat deployer",
+      "symbol": "FUN",
+      "timestamp": "2026-12-29T21:20:05Z"
     },
     "0x62c6b8761cfd14e8e2c8684a5c9301efb216b91a": {
       "creation_tx": "0x3c3029bc6d3839186c26bda58457377393839a429ef6aa6321a9af78edd6d8b7",
@@ -18628,6 +18641,17 @@
       "symbol": "ZKXXX",
       "timestamp": "2026-03-19T14:36:25Z",
       "to": "0x2113857f367bc14861F440E7BfA793B85516d41F"
+    },
+    "0x6206d4993c12f5ab488954fd0be640d6c313e088": {
+      "address": "0x6206D4993C12f5AB488954Fd0be640d6C313E088",
+      "creation_tx": "0x03c3498d1335abc9ca9ecc502be1c0d7eed4f24dabd63f4d217dbdb5be1a2d7b",
+      "deployer": "0x6E707F2CF25f93e3CA14677b497fA804589f85f3",
+      "deployment_type": "factory (0x8E072B3c10b95cC0af2BD831E3B62d38e2C03BaF, method=execute)",
+      "method": "execute",
+      "name": "FUN",
+      "symbol": "FUN",
+      "timestamp": "2026-12-29T21:20:05Z",
+      "to": "0x8E072B3c10b95cC0af2BD831E3B62d38e2C03BaF"
     },
     "0x622dfb5ff6060e76c66135fab45976f3c305adb6": {
       "address": "0x622dFb5ff6060E76c66135faB45976f3C305Adb6",
