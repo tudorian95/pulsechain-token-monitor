@@ -6957,7 +6957,7 @@
       "reason": "repeat ZKX/FUN copycat deployer"
     }
   },
-  "last_factory_tx": "0x4fe70cdef907de04457ce34358ec544f2d6a6487b38cf1621480cb90037e9254",
+  "last_factory_tx": "0xa79514b31484bed53279e944401d5d1b32f598c48d44512db1662a9127d08f2b",
   "reported_tokens": {
     "0x00bbaafe418c5889cd3a1b0ba1f697551f5bed51": {
       "creation_tx": "0x483c84b025bdb5f0bf71ccd51eab7b65f42d6e9de985fa785348e5b185b41901",
