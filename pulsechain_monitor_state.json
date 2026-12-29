@@ -5524,6 +5524,26 @@
         }
       ]
     },
+    "0xeba92f220c0e4dce17f855c0f4182ef5671d182e4c509cbe4789fe094caf373d": {
+      "created_contract": null,
+      "from": {
+        "hash": "0x5661FFEd164e4De576A29438bEb296Bb93778e92"
+      },
+      "timestamp": "2026-12-29T05:02:15.000000Z",
+      "token_transfers": [
+        {
+          "from": {
+            "hash": "0x0000000000000000000000000000000000000000"
+          },
+          "token": {
+            "address": "0x8f8A80956212627bfb0d936Ea3dFC702078B87Cd",
+            "name": "Library FUN",
+            "symbol": "FUN"
+          },
+          "type": "token_minting"
+        }
+      ]
+    },
     "0xebb93d2d9577ed2b1d8692e1a70c28225dd7a758279a6cfe20f53d15da1e09ec": {
       "created_contract": null,
       "from": {
@@ -6272,7 +6292,7 @@
       "reason": "repeat ZKX/FUN copycat deployer"
     }
   },
-  "last_factory_tx": "0x760cb5fe74c633dd07f2a85971e3b742aa9f7479d46a029cb7f90d01f153eb2c",
+  "last_factory_tx": "0xeba92f220c0e4dce17f855c0f4182ef5671d182e4c509cbe4789fe094caf373d",
   "reported_tokens": {
     "0x01c38d9fbb799c21f1b597d2e0306b84181b6500": {
       "creation_tx": "0x4c222ec6932b77fe61fbd73f70e8be8a27d464aa47a709c6510199a8c9f0cb16",
@@ -9410,6 +9430,19 @@
       "signal_reason": "known/repeat ZKX copycat deployer",
       "symbol": "ZKX",
       "timestamp": "2026-12-21T16:21:15Z"
+    },
+    "0x8f8a80956212627bfb0d936ea3dfc702078b87cd": {
+      "creation_tx": "0xeba92f220c0e4dce17f855c0f4182ef5671d182e4c509cbe4789fe094caf373d",
+      "deployer": "0x5661FFEd164e4De576A29438bEb296Bb93778e92",
+      "high_signal": false,
+      "matched_tokens": [
+        "FUN"
+      ],
+      "name": "Library FUN",
+      "reported_at": "2026-12-29T05:02:59Z",
+      "signal_reason": "low-signal / unrelated copycat",
+      "symbol": "FUN",
+      "timestamp": "2026-12-29T05:02:15Z"
     },
     "0x900c0bbe0f298b32d6a3d88636fe5f9ba702721f": {
       "creation_tx": "0xe6a21004325635950474f07e692eeeb7842923e59acf906fbd6225d74f52fa21",
@@ -18326,6 +18359,18 @@
       "source": "factory_calldata",
       "symbol": "ZKX",
       "timestamp": "2026-12-21T16:21:15Z",
+      "to": "0x8e14d787bdbd70a681ba4caab006741c17838670"
+    },
+    "0x8f8a80956212627bfb0d936ea3dfc702078b87cd": {
+      "address": "0x8f8A80956212627bfb0d936Ea3dFC702078B87Cd",
+      "creation_tx": "0xeba92f220c0e4dce17f855c0f4182ef5671d182e4c509cbe4789fe094caf373d",
+      "deployer": "0x5661FFEd164e4De576A29438bEb296Bb93778e92",
+      "deployment_type": "factory (0x8e14d787bdbd70a681ba4caab006741c17838670 / 0x209edd3b)",
+      "method": "0x209edd3b",
+      "name": "Library FUN",
+      "source": "factory_calldata",
+      "symbol": "FUN",
+      "timestamp": "2026-12-29T05:02:15Z",
       "to": "0x8e14d787bdbd70a681ba4caab006741c17838670"
     },
     "0x900c0bbe0f298b32d6a3d88636fe5f9ba702721f": {
