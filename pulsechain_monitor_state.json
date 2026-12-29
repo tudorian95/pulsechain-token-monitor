@@ -5940,6 +5940,26 @@
         }
       ]
     },
+    "0xdc82507520aa7cf0eea9fec2a704ceb430d9fdb6dc17a96516bbd156fe30d4ef": {
+      "created_contract": null,
+      "from": {
+        "hash": "0x4Cb63Dd9B1Bfa0133bd9b3f4EA3229Dbd15c304B"
+      },
+      "timestamp": "2026-12-29T07:45:35.000000Z",
+      "token_transfers": [
+        {
+          "from": {
+            "hash": "0x0000000000000000000000000000000000000000"
+          },
+          "token": {
+            "address": "0xC78647F3B709F2D3e28E45B4a248eA775247b490",
+            "name": "LIBERTY FUN",
+            "symbol": "FUN"
+          },
+          "type": "token_minting"
+        }
+      ]
+    },
     "0xddb4d5b052e06162db6ed8b2752f5a467ce96f79fd92400de4054eb55e498c0f": {
       "created_contract": null,
       "from": {
@@ -7158,7 +7178,7 @@
       "reason": "repeat ZKX/FUN copycat deployer"
     }
   },
-  "last_factory_tx": "0x53f580920b0593bc470e8e2b0c46e8e543e810fbeab0cd0b4ec6f9a5567186bc",
+  "last_factory_tx": "0xdc82507520aa7cf0eea9fec2a704ceb430d9fdb6dc17a96516bbd156fe30d4ef",
   "reported_tokens": {
     "0x00bbaafe418c5889cd3a1b0ba1f697551f5bed51": {
       "creation_tx": "0x483c84b025bdb5f0bf71ccd51eab7b65f42d6e9de985fa785348e5b185b41901",
@@ -12096,6 +12116,19 @@
       "signal_reason": "known/repeat ZKX/FUN copycat deployer",
       "symbol": "FUN",
       "timestamp": "2026-12-28T17:01:25Z"
+    },
+    "0xc78647f3b709f2d3e28e45b4a248ea775247b490": {
+      "creation_tx": "0xdc82507520aa7cf0eea9fec2a704ceb430d9fdb6dc17a96516bbd156fe30d4ef",
+      "deployer": "0x4Cb63Dd9B1Bfa0133bd9b3f4EA3229Dbd15c304B",
+      "high_signal": false,
+      "matched_tokens": [
+        "FUN"
+      ],
+      "name": "LIBERTY FUN",
+      "reported_at": "2026-12-29T07:47:08Z",
+      "signal_reason": "low-signal / unrelated copycat",
+      "symbol": "FUN",
+      "timestamp": "2026-12-29T07:45:35Z"
     },
     "0xc8286d71da883ad81ca7b733981f57678d374ca6": {
       "creation_tx": "0xf208305307a7b737c9be26510aa6e99d9345e2668ed62c95a5f7d6abd039cb62",
@@ -22485,6 +22518,18 @@
       "timestamp": "2026-12-02T13:50:55Z",
       "to": "0x8e14d787bdbd70A681ba4CAab006741c17838670"
     },
+    "0xc78647f3b709f2d3e28e45b4a248ea775247b490": {
+      "address": "0xC78647F3B709F2D3e28E45B4a248eA775247b490",
+      "creation_tx": "0xdc82507520aa7cf0eea9fec2a704ceb430d9fdb6dc17a96516bbd156fe30d4ef",
+      "deployer": "0x4Cb63Dd9B1Bfa0133bd9b3f4EA3229Dbd15c304B",
+      "deployment_type": "factory (0x8e14d787bdbd70a681ba4caab006741c17838670 / 0x209edd3b)",
+      "method": "0x209edd3b",
+      "name": "LIBERTY FUN",
+      "source": "factory_calldata",
+      "symbol": "FUN",
+      "timestamp": "2026-12-29T07:45:35Z",
+      "to": "0x8e14d787bdbd70a681ba4caab006741c17838670"
+    },
     "0xc8286d71da883ad81ca7b733981f57678d374ca6": {
       "address": "0xC8286D71dA883aD81CA7B733981f57678D374Ca6",
       "creation_tx": "0xf208305307a7b737c9be26510aa6e99d9345e2668ed62c95a5f7d6abd039cb62",
@@ -25261,7 +25306,7 @@
     "0x1deaa50593e8e7f0e3a0ec90d5bbc1b5c986d4c0": "0x09af71fadf6d761433a186b55ae26bb50da8af3f1525909bacfd77942713d577",
     "0x2d27241351649ba6e491bb1e220c898528ba868e": "0x897dd013b5d2e0d8172e33626743dcd76ce31e22097838c62dee38c5e4dc7805",
     "0x2e8192ce87c148b570cd8b53e7207839ad04bf63": "0x9bb88d3e51077358af440826b0e25d1058b7c5db2b5fcfb77207fd6dd7439590",
-    "0x3e87184fb38724f46f4f3d6928aad5be8f3ef716": "0xce07977f8ffb178d86f8fa18465dfaf4a7cb972861ad85a419ba0943ec2c3f4b",
+    "0x3e87184fb38724f46f4f3d6928aad5be8f3ef716": "0x3159020d82d8f26f3bd96f77d824bde062ae5ff3c57ef0b11843f479c277caa0",
     "0x4295523c4adf685eacbe1e0d43a6f6104c9e5e12": "0x641ae0bac26678563bd24a1acd66f3914990a63436716550787b162a334b1398",
     "0x505d6ffe02e705314d4ecfe3d06968a3efea5858": "0xcc4b0767261503a0756c62623883db72c88f523235812a7ccf4a69cb200da36d",
     "0x54d7d84166fb0b45783dca7331c28771e1beeb69": "0x5f42f895c21a9fc3722fa94549e2c59712146023993a571b931fd36726aece7f",
