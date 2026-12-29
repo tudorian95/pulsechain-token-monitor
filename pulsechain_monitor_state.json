@@ -5840,6 +5840,26 @@
         }
       ]
     },
+    "0xd2a31bf18d8eb9a101bdde7490ca54b75cfa82ce8f9b31edbb135965faebb3c7": {
+      "created_contract": null,
+      "from": {
+        "hash": "0x27E3f5b3590Ea1235a6A79CB99E1EA800D50728A"
+      },
+      "timestamp": "2026-12-29T10:35:35.000000Z",
+      "token_transfers": [
+        {
+          "from": {
+            "hash": "0x0000000000000000000000000000000000000000"
+          },
+          "token": {
+            "address": "0x38bb18Ca4Dc52D133C3f2e51431f2238E26bcb13",
+            "name": "ZKX Wallet",
+            "symbol": "ZKX"
+          },
+          "type": "token_minting"
+        }
+      ]
+    },
     "0xd6c0b2911e594c51298beec98eada1b7ff26fde0153d622257422a9b05b92752": {
       "created_contract": null,
       "from": {
@@ -6928,9 +6948,9 @@
       "reason": "Dec 21-25 baseline spam/copycat flood"
     },
     "0x27e3f5b3590ea1235a6a79cb99e1ea800d50728a": {
-      "added_at": "2026-12-27T21:52:11Z",
-      "count": 1,
-      "reason": "baseline ZKX/FUN spam/copycat flood"
+      "added_at": "2026-12-29T10:36:49Z",
+      "count": 2,
+      "reason": "repeat ZKX/FUN copycat deployer"
     },
     "0x291358af5d07317e4e85872878a005d4eb4351f9": {
       "added_at": "2026-12-25T20:06:07Z",
@@ -7178,7 +7198,7 @@
       "reason": "repeat ZKX/FUN copycat deployer"
     }
   },
-  "last_factory_tx": "0x68b12af11eb5ccc885b917d8d9cb0b0baa69bf821944e3122f653d98b6f6de0d",
+  "last_factory_tx": "0xd2a31bf18d8eb9a101bdde7490ca54b75cfa82ce8f9b31edbb135965faebb3c7",
   "reported_tokens": {
     "0x00bbaafe418c5889cd3a1b0ba1f697551f5bed51": {
       "creation_tx": "0x483c84b025bdb5f0bf71ccd51eab7b65f42d6e9de985fa785348e5b185b41901",
@@ -8461,6 +8481,19 @@
       "signal_reason": "known/repeat ZKX copycat deployer",
       "symbol": "ZKX",
       "timestamp": "2026-12-24T20:35:25Z"
+    },
+    "0x38bb18ca4dc52d133c3f2e51431f2238e26bcb13": {
+      "creation_tx": "0xd2a31bf18d8eb9a101bdde7490ca54b75cfa82ce8f9b31edbb135965faebb3c7",
+      "deployer": "0x27E3f5b3590Ea1235a6A79CB99E1EA800D50728A",
+      "high_signal": false,
+      "matched_tokens": [
+        "ZKX"
+      ],
+      "name": "ZKX Wallet",
+      "reported_at": "2026-12-29T10:36:49Z",
+      "signal_reason": "known/repeat ZKX/FUN copycat deployer",
+      "symbol": "ZKX",
+      "timestamp": "2026-12-29T10:35:35Z"
     },
     "0x38bd0462ba6f921bbf979024be62a86db07c2dcc": {
       "creation_tx": "0x6ad85dadba34f40b2abfeae92d78237c8e8e04ada1ee203f805fc1730daef82c",
@@ -16012,6 +16045,18 @@
       "symbol": "BEAN",
       "timestamp": "2018-10-25T08:56:38Z",
       "to": ""
+    },
+    "0x38bb18ca4dc52d133c3f2e51431f2238e26bcb13": {
+      "address": "0x38bb18Ca4Dc52D133C3f2e51431f2238E26bcb13",
+      "creation_tx": "0xd2a31bf18d8eb9a101bdde7490ca54b75cfa82ce8f9b31edbb135965faebb3c7",
+      "deployer": "0x27E3f5b3590Ea1235a6A79CB99E1EA800D50728A",
+      "deployment_type": "factory (0x8e14d787bdbd70a681ba4caab006741c17838670 / 0x209edd3b)",
+      "method": "0x209edd3b",
+      "name": "ZKX Wallet",
+      "source": "factory_calldata",
+      "symbol": "ZKX",
+      "timestamp": "2026-12-29T10:35:35Z",
+      "to": "0x8e14d787bdbd70a681ba4caab006741c17838670"
     },
     "0x38bd0462ba6f921bbf979024be62a86db07c2dcc": {
       "address": "0x38bD0462ba6f921BBF979024be62a86dB07C2dcC",
