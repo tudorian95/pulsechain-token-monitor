@@ -2345,6 +2345,14 @@
         }
       ]
     },
+    "0x4cccafd8a2b5c7a443d60eb94c9d4a1117c237ee5ce7d7513273007326f90a1f": {
+      "created_contract": null,
+      "from": {
+        "hash": "0xBE5387A643a52eF8761808460AF64CC6CeeFae95"
+      },
+      "timestamp": null,
+      "token_transfers": []
+    },
     "0x4d7f33ff6f9a6c019f70e0b3c4694368a3a92be3058229208f24c518de8374ed": {
       "created_contract": null,
       "from": {
@@ -7811,8 +7819,8 @@
       "reason": "Dec 21-25 baseline spam/copycat flood"
     },
     "0xbe5387a643a52ef8761808460af64cc6ceefae95": {
-      "added_at": "2026-12-30T20:31:18Z",
-      "count": 59,
+      "added_at": "2026-12-30T20:42:56Z",
+      "count": 60,
       "reason": "repeat ZKX/FUN copycat deployer"
     },
     "0xbf98c37d972ef0874789efd805b82f6a240106a9": {
@@ -7876,7 +7884,7 @@
       "reason": "repeat ZKX/FUN copycat deployer"
     }
   },
-  "last_factory_tx": "0xabc0682c2685c28357c18de0d1c3965803d73d4bf6d5aef44341aa69b3304f77",
+  "last_factory_tx": "0x4cccafd8a2b5c7a443d60eb94c9d4a1117c237ee5ce7d7513273007326f90a1f",
   "reported_tokens": {
     "0x00bbaafe418c5889cd3a1b0ba1f697551f5bed51": {
       "creation_tx": "0x483c84b025bdb5f0bf71ccd51eab7b65f42d6e9de985fa785348e5b185b41901",
@@ -14791,6 +14799,19 @@
       "signal_reason": "known/repeat ZKX/FUN copycat deployer",
       "symbol": "FUN",
       "timestamp": "2026-12-30T20:05:35Z"
+    },
+    "0xff44b8cab0961095e229aa2030a69c42f8cd7ec6": {
+      "creation_tx": "0x4cccafd8a2b5c7a443d60eb94c9d4a1117c237ee5ce7d7513273007326f90a1f",
+      "deployer": "0xBE5387A643a52eF8761808460AF64CC6CeeFae95",
+      "high_signal": false,
+      "matched_tokens": [
+        "FUN"
+      ],
+      "name": "FUN",
+      "reported_at": "2026-12-30T20:42:56Z",
+      "signal_reason": "known/repeat ZKX/FUN copycat deployer",
+      "symbol": "FUN",
+      "timestamp": "2026-12-30T20:42:25Z"
     },
     "0xffb1bf15e3e008269e15e243e71d71854ed714be": {
       "creation_tx": "0x73b94d77b396395a236ff0a1b85ccc9a1aa1bced495afdc65c00abd521ac254c",
@@ -26809,6 +26830,17 @@
       "timestamp": "2026-12-30T20:05:35Z",
       "to": "0x8e14d787bdbd70a681ba4caab006741c17838670"
     },
+    "0xff44b8cab0961095e229aa2030a69c42f8cd7ec6": {
+      "address": "0xfF44B8cab0961095e229aa2030a69c42F8Cd7EC6",
+      "creation_tx": "0x4cccafd8a2b5c7a443d60eb94c9d4a1117c237ee5ce7d7513273007326f90a1f",
+      "deployer": "0xBE5387A643a52eF8761808460AF64CC6CeeFae95",
+      "deployment_type": "factory (0x8e14d787bdbd70A681ba4CAab006741c17838670, method=0x209edd3b)",
+      "method": "0x209edd3b",
+      "name": "FUN",
+      "symbol": "FUN",
+      "timestamp": "2026-12-30T20:42:25Z",
+      "to": "0x8e14d787bdbd70A681ba4CAab006741c17838670"
+    },
     "0xffb1bf15e3e008269e15e243e71d71854ed714be": {
       "address": "0xFfb1BF15e3E008269E15e243E71D71854ED714be",
       "creation_tx": "0x73b94d77b396395a236ff0a1b85ccc9a1aa1bced495afdc65c00abd521ac254c",
@@ -26824,6 +26856,18 @@
     "factory-tx:0x0ace6af23b9af33f249ab08777248653639bcc95d98f5a934908dfcbb58ef444": {
       "address": "factory-tx:0x0ace6af23b9af33f249ab08777248653639bcc95d98f5a934908dfcbb58ef444",
       "creation_tx": "0x0ace6af23b9af33f249ab08777248653639bcc95d98f5a934908dfcbb58ef444",
+      "deployer": "0xBE5387A643a52eF8761808460AF64CC6CeeFae95",
+      "deployment_type": "factory (0x8e14d787bdbd70a681ba4caab006741c17838670 / 0x209edd3b)",
+      "method": "0x209edd3b",
+      "name": "FUN",
+      "source": "factory_calldata",
+      "symbol": "FUN",
+      "timestamp": "",
+      "to": "0x8e14d787bdbd70a681ba4caab006741c17838670"
+    },
+    "factory-tx:0x4cccafd8a2b5c7a443d60eb94c9d4a1117c237ee5ce7d7513273007326f90a1f": {
+      "address": "factory-tx:0x4cccafd8a2b5c7a443d60eb94c9d4a1117c237ee5ce7d7513273007326f90a1f",
+      "creation_tx": "0x4cccafd8a2b5c7a443d60eb94c9d4a1117c237ee5ce7d7513273007326f90a1f",
       "deployer": "0xBE5387A643a52eF8761808460AF64CC6CeeFae95",
       "deployment_type": "factory (0x8e14d787bdbd70a681ba4caab006741c17838670 / 0x209edd3b)",
       "method": "0x209edd3b",
