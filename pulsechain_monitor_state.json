@@ -8006,6 +8006,8 @@
     }
   },
   "last_factory_tx": "0xe348c8aee1dba9d87b54c9f93c2ec34ea8829ee1defa06cb3769974997dee124",
+  "last_v3_lp_tx": "0x69fac15e5cb1cee37d9b3505a2155dea7b2f2e1d4dfc529ded212070aad585da",
+  "reported_launch_alerts": {},
   "reported_tokens": {
     "0x00bbaafe418c5889cd3a1b0ba1f697551f5bed51": {
       "creation_tx": "0x483c84b025bdb5f0bf71ccd51eab7b65f42d6e9de985fa785348e5b185b41901",
@@ -28552,6 +28554,65 @@
       "to": "0x8e14d787bdbd70a681ba4caab006741c17838670"
     }
   },
+  "tracked_pcash_deployers": {
+    "0x595e7edaa93020232347d549e198ac03f5776fcc": {
+      "pools": [
+        "PCash 100M PLS pool"
+      ],
+      "source": "preseeded",
+      "tokens": []
+    },
+    "0x5b71f060f77d89c06ba8c43f10d552f3c3a3e75c": {
+      "pools": [
+        "PCash 10M PLS pool (1-hop)"
+      ],
+      "source": "preseeded",
+      "tokens": []
+    },
+    "0x804613301e66a6b536644a8e57266170a83c394e": {
+      "pools": [
+        "PCash 10M PLS pool"
+      ],
+      "source": "preseeded",
+      "tokens": []
+    },
+    "0x81b7518160b4abe95dd11af0d5bf7fc95bca148b": {
+      "pools": [
+        "PCash 10M PLS pool"
+      ],
+      "source": "preseeded",
+      "tokens": []
+    },
+    "0xbe5387a643a52ef8761808460af64cc6ceefae95": {
+      "pools": [
+        "PCash 1M PLS pool",
+        "PCash 100k pDAI pool"
+      ],
+      "source": "preseeded",
+      "tokens": []
+    },
+    "0xc1300fd9a897bbdf81cb32020438314c771fd6f8": {
+      "pools": [
+        "PCash 1M PLS pool"
+      ],
+      "source": "preseeded",
+      "tokens": []
+    },
+    "0xcb2a939505ae1c1cbe5d82a43db0fd32e4dd0d0e": {
+      "pools": [
+        "PCash 1M PLS pool"
+      ],
+      "source": "preseeded",
+      "tokens": []
+    },
+    "0xcdcc566f36459037ca4b3ea078820e75e3fadedb": {
+      "pools": [
+        "PCash 1M PLS pool"
+      ],
+      "source": "preseeded",
+      "tokens": []
+    }
+  },
   "wallet_watermarks": {
     "0x054e9416290139d405a2ac2de3d122f824139e2f": "0x96631c310462d7ecd37aa39ac3c8d90b499556dae61cd5aafff6b77c0a1122db",
     "0x08653b9d44b1f831e3da72d26f90793b11792862": "0x9e771f32054db5124bfac1cfbdf6da8fc7bd3c5ed276d6dfdebaa1e48bd09e12",
@@ -28568,8 +28629,11 @@
     "0x78e7715c1f29c12fbb93779d6d0790f8a46d2cdb": "0xc8872991fbc51631d4c211f0d20fdc9063f119bfeddcda45b42d996048f7bb47",
     "0x7b4425df3d81576a420ce39b6c096c6cf26ecacc": "0xb18289df5e54ef1b171e92c929f2a1a8266da01ad9b6b15abe0a878489f3a9a9",
     "0xa6e0deb6e3952ef758d4516bfa3ff15a95728d13": "0x1ef322f091a964e10da8f4a3a268757a766f799eaea40fdcf55ab4b81fed7f56",
+    "0xac20f636dffcc164106aca3af987c5411f374645": "0xf3abd71fbd3778211ab7b66c8952cecacefb9f57948a71ec656b77bf2a9620f1",
     "0xb39726a78c3bc336a0607137c67ecb66496ee111": "0x44316c12095029f2b1958972592acb2f68f13391a19cb684f97d8a2ed3c751a4",
     "0xc4459301147058872013f34e2ada930e7217543b": "0xf8a46d9de57e3db3d632f0cf4c32c9b8161279c871f9e7a788bed138b8c0f7b2",
+    "0xc941a96e0835d395b0ef19c4bc94312068f58361": "0x3087ebae1d300828095e2065114bc8ebe6d374988a9b55e0b3531a06706b074b",
+    "0xd3824259aa0616f50635e84f52562836c3192611": "0x973c5ad0970b9c69df5d5355d5a21e32af7f50e8cc8f3e4f2db1b77527507970",
     "0xd79ee932cae422adb5df10ac5590d8205de63395": "0xc4f46a2d2bfe000529bf4f7b07a4137332610efac9c7229342aefd99f1fd0da9",
     "0xd81aad0c4e1e7a38257339f1abf62b7162bba8de": "0x0618e413d71836ce15d2d486817ffbee5b15e3b0aad531722168fc76ab114e29",
     "0xd9316bf13f2d436337ee9645968b84bcde05dfa2": "0x44872cf7c608cdfaac5ae1280dae070127dec5056960d2efe042c12ac96088b8",
