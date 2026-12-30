@@ -6136,6 +6136,26 @@
         }
       ]
     },
+    "0xd53366e174581a9a8551ae7087002661dc7dfa30f244806bceb2c209e5c55534": {
+      "created_contract": null,
+      "from": {
+        "hash": "0x02d6fBC0Af811034fBf23DeBb52c816da629C03C"
+      },
+      "timestamp": "2026-12-30T04:05:15.000000Z",
+      "token_transfers": [
+        {
+          "from": {
+            "hash": "0x0000000000000000000000000000000000000000"
+          },
+          "token": {
+            "address": "0x4733638Bc96FD2eE994F1fB6e1F142BBe4947eEe",
+            "name": "Zero Kyc Pulsechain",
+            "symbol": "ZKX"
+          },
+          "type": "token_minting"
+        }
+      ]
+    },
     "0xd6c0b2911e594c51298beec98eada1b7ff26fde0153d622257422a9b05b92752": {
       "created_contract": null,
       "from": {
@@ -7239,8 +7259,8 @@
   },
   "known_spam_deployers": {
     "0x02d6fbc0af811034fbf23debb52c816da629c03c": {
-      "added_at": "2026-12-30T04:04:44Z",
-      "count": 4,
+      "added_at": "2026-12-30T04:06:54Z",
+      "count": 5,
       "reason": "repeat ZKX/FUN copycat deployer"
     },
     "0x05d64312ddae40cd0fd5c5fb708d5ba238f6ed00": {
@@ -7519,7 +7539,7 @@
       "reason": "repeat ZKX/FUN copycat deployer"
     }
   },
-  "last_factory_tx": "0x9c1054f479ae4b0fc76f71f95c9694139377ca9a927521afb16c9f8faf605d16",
+  "last_factory_tx": "0xd53366e174581a9a8551ae7087002661dc7dfa30f244806bceb2c209e5c55534",
   "reported_tokens": {
     "0x00bbaafe418c5889cd3a1b0ba1f697551f5bed51": {
       "creation_tx": "0x483c84b025bdb5f0bf71ccd51eab7b65f42d6e9de985fa785348e5b185b41901",
@@ -9221,6 +9241,19 @@
       "signal_reason": "known/repeat ZKX copycat deployer",
       "symbol": "ZKX",
       "timestamp": "2026-12-25T16:52:15Z"
+    },
+    "0x4733638bc96fd2ee994f1fb6e1f142bbe4947eee": {
+      "creation_tx": "0xd53366e174581a9a8551ae7087002661dc7dfa30f244806bceb2c209e5c55534",
+      "deployer": "0x02d6fBC0Af811034fBf23DeBb52c816da629C03C",
+      "high_signal": false,
+      "matched_tokens": [
+        "ZKX"
+      ],
+      "name": "Zero Kyc Pulsechain",
+      "reported_at": "2026-12-30T04:06:54Z",
+      "signal_reason": "known/repeat ZKX/FUN copycat deployer",
+      "symbol": "ZKX",
+      "timestamp": "2026-12-30T04:05:15Z"
     },
     "0x48a37e4ec66904dc40cca6ed4f39e9bdbe0118f4": {
       "creation_tx": "0x2a660d08cd6488f1a7e5313284250c71b22838ce54383463d7344f91309f6f96",
@@ -17434,6 +17467,18 @@
       "symbol": "ZKX",
       "timestamp": "2026-12-25T16:52:15Z",
       "to": "0x5A3c230cD92315C933dad4400ecEF0D01ec285cc"
+    },
+    "0x4733638bc96fd2ee994f1fb6e1f142bbe4947eee": {
+      "address": "0x4733638Bc96FD2eE994F1fB6e1F142BBe4947eEe",
+      "creation_tx": "0xd53366e174581a9a8551ae7087002661dc7dfa30f244806bceb2c209e5c55534",
+      "deployer": "0x02d6fBC0Af811034fBf23DeBb52c816da629C03C",
+      "deployment_type": "factory (0x8e14d787bdbd70a681ba4caab006741c17838670 / 0x209edd3b)",
+      "method": "0x209edd3b",
+      "name": "Zero Kyc Pulsechain",
+      "source": "factory_calldata",
+      "symbol": "ZKX",
+      "timestamp": "2026-12-30T04:05:15Z",
+      "to": "0x8e14d787bdbd70a681ba4caab006741c17838670"
     },
     "0x4791ace29eca58550f99aba878723e44d2d9e65d": {
       "address": "0x4791ace29ecA58550F99aba878723e44d2d9e65d",
