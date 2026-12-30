@@ -5576,6 +5576,14 @@
         }
       ]
     },
+    "0xc3424750a069762b3982677001681ff124bd916eb794f22d31379c3b23dd375a": {
+      "created_contract": null,
+      "from": {
+        "hash": "0x02d6fBC0Af811034fBf23DeBb52c816da629C03C"
+      },
+      "timestamp": null,
+      "token_transfers": []
+    },
     "0xc4571031e72bafafa439189cec8d7138e66aa4003c051d7c6f5b4b7a80ed0516": {
       "created_contract": null,
       "from": {
@@ -7539,7 +7547,7 @@
       "reason": "repeat ZKX/FUN copycat deployer"
     }
   },
-  "last_factory_tx": "0xd53366e174581a9a8551ae7087002661dc7dfa30f244806bceb2c209e5c55534",
+  "last_factory_tx": "0xc3424750a069762b3982677001681ff124bd916eb794f22d31379c3b23dd375a",
   "reported_tokens": {
     "0x00bbaafe418c5889cd3a1b0ba1f697551f5bed51": {
       "creation_tx": "0x483c84b025bdb5f0bf71ccd51eab7b65f42d6e9de985fa785348e5b185b41901",
@@ -26178,6 +26186,18 @@
       "name": "FUN",
       "source": "factory_calldata",
       "symbol": "FUN",
+      "timestamp": "",
+      "to": "0x8e14d787bdbd70a681ba4caab006741c17838670"
+    },
+    "factory-tx:0xc3424750a069762b3982677001681ff124bd916eb794f22d31379c3b23dd375a": {
+      "address": "factory-tx:0xc3424750a069762b3982677001681ff124bd916eb794f22d31379c3b23dd375a",
+      "creation_tx": "0xc3424750a069762b3982677001681ff124bd916eb794f22d31379c3b23dd375a",
+      "deployer": "0x02d6fBC0Af811034fBf23DeBb52c816da629C03C",
+      "deployment_type": "factory (0x8e14d787bdbd70a681ba4caab006741c17838670 / 0x209edd3b)",
+      "method": "0x209edd3b",
+      "name": "Zero Kyc Pulsechain",
+      "source": "factory_calldata",
+      "symbol": "ZKX",
       "timestamp": "",
       "to": "0x8e14d787bdbd70a681ba4caab006741c17838670"
     }
