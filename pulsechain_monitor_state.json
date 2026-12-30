@@ -7683,6 +7683,11 @@
       "count": 1,
       "reason": "Dec 21-25 baseline spam/copycat flood"
     },
+    "0x3855eba4f6d66318b3ddad74b9180e4d73b8156a": {
+      "added_at": "2026-12-30T20:51:06Z",
+      "count": 2,
+      "reason": "repeat ZKX/FUN copycat deployer"
+    },
     "0x47d63d8921c670f6d7263d71bb211a571a903819": {
       "added_at": "2026-12-26T04:45:42Z",
       "count": 2,
@@ -9685,6 +9690,19 @@
       "symbol": "ZKX",
       "timestamp": "2026-12-30T04:05:15Z"
     },
+    "0x4743822da953393a49d0cad16dc07737dd317917": {
+      "creation_tx": "0x5f522fee1e0f3302ded3859e12966f3f946e9f9bbb987893012afa637de92a31",
+      "deployer": "0x3855EBa4F6D66318b3DDad74B9180e4D73B8156a",
+      "high_signal": false,
+      "matched_tokens": [
+        "ZKX"
+      ],
+      "name": "ZKX",
+      "reported_at": "2026-12-30T20:51:06Z",
+      "signal_reason": "known/repeat ZKX/FUN copycat deployer",
+      "symbol": "ZKX",
+      "timestamp": "2026-12-30T20:50:25Z"
+    },
     "0x48a37e4ec66904dc40cca6ed4f39e9bdbe0118f4": {
       "creation_tx": "0x2a660d08cd6488f1a7e5313284250c71b22838ce54383463d7344f91309f6f96",
       "deployer": "0xACc6f664063868cc87D269C8299886464b3B0E5e",
@@ -11277,6 +11295,19 @@
       "signal_reason": "known/repeat ZKX copycat deployer",
       "symbol": "ZKX",
       "timestamp": "2026-12-23T05:29:55Z"
+    },
+    "0x80976c56472ee0c54864de25c4b50e2511f07d8d": {
+      "creation_tx": "0x570cd739e932ed2a8761627ac1fa6d44e432786a1ae2e68c3a696beb31ab6529",
+      "deployer": "0x3855EBa4F6D66318b3DDad74B9180e4D73B8156a",
+      "high_signal": false,
+      "matched_tokens": [
+        "ZKX"
+      ],
+      "name": "ZERO FUCKS GIVEN",
+      "reported_at": "2026-12-30T20:51:06Z",
+      "signal_reason": "known/repeat ZKX/FUN copycat deployer",
+      "symbol": "ZKX",
+      "timestamp": "2026-12-30T20:49:35Z"
     },
     "0x80c2cedbb10cc9a6280f8c180ecd3b6fdc01c3cf": {
       "creation_tx": "0x6ad37fb7de163378b92f5df2c4dfa10bf33044222ede933e20c07a8662e1bd6d",
@@ -18152,6 +18183,17 @@
       "timestamp": "2026-12-30T04:05:15Z",
       "to": "0x8e14d787bdbd70a681ba4caab006741c17838670"
     },
+    "0x4743822da953393a49d0cad16dc07737dd317917": {
+      "address": "0x4743822Da953393a49D0Cad16DC07737Dd317917",
+      "creation_tx": "0x5f522fee1e0f3302ded3859e12966f3f946e9f9bbb987893012afa637de92a31",
+      "deployer": "0x3855EBa4F6D66318b3DDad74B9180e4D73B8156a",
+      "deployment_type": "factory (0x1B17879b7c54F2AD0328fe84404a3A8857752D5D, method=0x9978c7f2)",
+      "method": "0x9978c7f2",
+      "name": "ZKX",
+      "symbol": "ZKX",
+      "timestamp": "2026-12-30T20:50:25Z",
+      "to": "0x1B17879b7c54F2AD0328fe84404a3A8857752D5D"
+    },
     "0x4791ace29eca58550f99aba878723e44d2d9e65d": {
       "address": "0x4791ace29ecA58550F99aba878723e44d2d9e65d",
       "creation_tx": "0x13c33e0e210847e1e8da51db1e708256ad8ec1dd51f98fb583b3ebf051574f51",
@@ -20971,6 +21013,17 @@
       "symbol": "FUN",
       "timestamp": "2025-11-05T01:59:55Z",
       "to": "0xA63D1Af6f65ced9DDBFF5426008E5c98e0db49A1"
+    },
+    "0x80976c56472ee0c54864de25c4b50e2511f07d8d": {
+      "address": "0x80976C56472EE0c54864DE25C4B50e2511f07d8d",
+      "creation_tx": "0x570cd739e932ed2a8761627ac1fa6d44e432786a1ae2e68c3a696beb31ab6529",
+      "deployer": "0x3855EBa4F6D66318b3DDad74B9180e4D73B8156a",
+      "deployment_type": "factory (0x1B17879b7c54F2AD0328fe84404a3A8857752D5D, method=0x9978c7f2)",
+      "method": "0x9978c7f2",
+      "name": "ZERO FUCKS GIVEN",
+      "symbol": "ZKX",
+      "timestamp": "2026-12-30T20:49:35Z",
+      "to": "0x1B17879b7c54F2AD0328fe84404a3A8857752D5D"
     },
     "0x80c2cedbb10cc9a6280f8c180ecd3b6fdc01c3cf": {
       "address": "0x80C2cEDbb10cc9A6280F8c180ecD3B6Fdc01c3cF",
