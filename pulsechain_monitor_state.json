@@ -5872,6 +5872,26 @@
         }
       ]
     },
+    "0xc78bc2a310744b612d24d9e7c619af5e6e355a1d3ceff2049eb3870e575c0139": {
+      "created_contract": null,
+      "from": {
+        "hash": "0x3832a9ae83b623e9b18b0F3580A6DA4b23B4bFb8"
+      },
+      "timestamp": "2026-12-30T14:23:35.000000Z",
+      "token_transfers": [
+        {
+          "from": {
+            "hash": "0x0000000000000000000000000000000000000000"
+          },
+          "token": {
+            "address": "0x4C1843D764A9949F003BE7EDBCf56ea84B951e8E",
+            "name": "FUN",
+            "symbol": "FUN"
+          },
+          "type": "token_minting"
+        }
+      ]
+    },
     "0xc951895bbfafb7bd3e39c8e4597e206227bb895d94d87825e495e26919cd201f": {
       "created_contract": null,
       "from": {
@@ -7735,7 +7755,7 @@
       "reason": "repeat ZKX/FUN copycat deployer"
     }
   },
-  "last_factory_tx": "0xcbd7f920ee2b29dce38b73d1080247be7318331746a8f787d75e7879fa582332",
+  "last_factory_tx": "0xc78bc2a310744b612d24d9e7c619af5e6e355a1d3ceff2049eb3870e575c0139",
   "reported_tokens": {
     "0x00bbaafe418c5889cd3a1b0ba1f697551f5bed51": {
       "creation_tx": "0x483c84b025bdb5f0bf71ccd51eab7b65f42d6e9de985fa785348e5b185b41901",
@@ -9585,6 +9605,19 @@
       "signal_reason": "known/repeat ZKX/FUN copycat deployer",
       "symbol": "FUN",
       "timestamp": "2026-12-28T17:02:25Z"
+    },
+    "0x4c1843d764a9949f003be7edbcf56ea84b951e8e": {
+      "creation_tx": "0xc78bc2a310744b612d24d9e7c619af5e6e355a1d3ceff2049eb3870e575c0139",
+      "deployer": "0x3832a9ae83b623e9b18b0F3580A6DA4b23B4bFb8",
+      "high_signal": false,
+      "matched_tokens": [
+        "FUN"
+      ],
+      "name": "FUN",
+      "reported_at": "2026-12-30T14:25:00Z",
+      "signal_reason": "low-signal / unrelated copycat",
+      "symbol": "FUN",
+      "timestamp": "2026-12-30T14:23:35Z"
     },
     "0x4d3310ab346e37429ee93922308bab50bf72e611": {
       "creation_tx": "0x2bb75961e215268e984967e0287e573266974cefde451db36cbaaa1e6b59725e",
@@ -18101,6 +18134,18 @@
       "symbol": "IMHF",
       "timestamp": "2018-06-03T01:17:31Z",
       "to": "0xA2d4b157dfe6F00817Fdc071bf7926E0710024A1"
+    },
+    "0x4c1843d764a9949f003be7edbcf56ea84b951e8e": {
+      "address": "0x4C1843D764A9949F003BE7EDBCf56ea84B951e8E",
+      "creation_tx": "0xc78bc2a310744b612d24d9e7c619af5e6e355a1d3ceff2049eb3870e575c0139",
+      "deployer": "0x3832a9ae83b623e9b18b0F3580A6DA4b23B4bFb8",
+      "deployment_type": "factory (0x8e14d787bdbd70a681ba4caab006741c17838670 / 0x209edd3b)",
+      "method": "0x209edd3b",
+      "name": "FUN",
+      "source": "factory_calldata",
+      "symbol": "FUN",
+      "timestamp": "2026-12-30T14:23:35Z",
+      "to": "0x8e14d787bdbd70a681ba4caab006741c17838670"
     },
     "0x4ca4ea9e3bdf341a283a0a95d4f4a6347ef147e2": {
       "address": "0x4CA4Ea9e3BDf341A283a0a95d4F4a6347eF147E2",
