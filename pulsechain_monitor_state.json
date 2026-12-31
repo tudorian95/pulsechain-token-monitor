@@ -217,6 +217,26 @@
         }
       ]
     },
+    "0x06b70f002dab042c3ecae21b22fd55868bd997848fd1225534761eca0c9e2be5": {
+      "created_contract": null,
+      "from": {
+        "hash": "0x9B85b41B05d734f72ec4242391F83D4A099929A6"
+      },
+      "timestamp": "2026-12-31T02:09:55.000000Z",
+      "token_transfers": [
+        {
+          "from": {
+            "hash": "0x0000000000000000000000000000000000000000"
+          },
+          "token": {
+            "address": "0xa31feDf1C0ccFc5B8e6c8deD4d1191cE75bcf3A4",
+            "name": "FUN",
+            "symbol": "FUN"
+          },
+          "type": "token_minting"
+        }
+      ]
+    },
     "0x07ad7591005d5a7317ad70611ead172c00865aca9c05a0d7cbe8d5cb877d4e8a": {
       "created_contract": null,
       "from": {
@@ -6545,6 +6565,26 @@
         }
       ]
     },
+    "0xd092c73dcec3596e3bc681de33ce1766c279ed0bb14c8fe681c1d505eb0001a8": {
+      "created_contract": null,
+      "from": {
+        "hash": "0x9B85b41B05d734f72ec4242391F83D4A099929A6"
+      },
+      "timestamp": "2026-12-31T02:10:25.000000Z",
+      "token_transfers": [
+        {
+          "from": {
+            "hash": "0x0000000000000000000000000000000000000000"
+          },
+          "token": {
+            "address": "0xDE2cfa11Bdee0d8EffD6501D2A0B3F0951B66b24",
+            "name": "FUN",
+            "symbol": "FUN"
+          },
+          "type": "token_minting"
+        }
+      ]
+    },
     "0xd102d7ee310263704ed59994a8df591288a0262557cde8c4fd47256e6ff0b302": {
       "created_contract": null,
       "from": {
@@ -6804,6 +6844,14 @@
           "type": "token_minting"
         }
       ]
+    },
+    "0xdb64601e61f1f073f50e2d6264c272e7cfc6c1fb788aeac0eb6af8d6b05fc9f6": {
+      "created_contract": null,
+      "from": {
+        "hash": "0x9B85b41B05d734f72ec4242391F83D4A099929A6"
+      },
+      "timestamp": null,
+      "token_transfers": []
     },
     "0xdc82507520aa7cf0eea9fec2a704ceb430d9fdb6dc17a96516bbd156fe30d4ef": {
       "created_contract": null,
@@ -8071,8 +8119,8 @@
       "reason": "Dec 21-25 baseline spam/copycat flood"
     },
     "0x9b85b41b05d734f72ec4242391f83d4a099929a6": {
-      "added_at": "2026-12-31T02:08:56Z",
-      "count": 10,
+      "added_at": "2026-12-31T02:11:29Z",
+      "count": 12,
       "reason": "repeat ZKX/FUN copycat deployer"
     },
     "0x9d6a293f0002d9c598d8512f7c9be0456e773e8f": {
@@ -8191,8 +8239,8 @@
       "reason": "repeat ZKX/FUN copycat deployer"
     }
   },
-  "last_factory_tx": "0x40797f6eac2852d722c75c2f3d420162f7da5884b6dc4632ff3e03f7373a2201",
-  "last_v3_lp_tx": "0x43d7364ba32e8ab816014b999c2b8ca1554544be15ae26334b6ebb3431c2d63b",
+  "last_factory_tx": "0xdb64601e61f1f073f50e2d6264c272e7cfc6c1fb788aeac0eb6af8d6b05fc9f6",
+  "last_v3_lp_tx": "0xfa56f0c48e6c0de67df67141c48e95a6e630642450d5bba7e271bd9250ce7a68",
   "reported_launch_alerts": {},
   "reported_tokens": {
     "0x00bbaafe418c5889cd3a1b0ba1f697551f5bed51": {
@@ -13087,6 +13135,19 @@
       "symbol": "ZKX",
       "timestamp": "2026-12-23T06:52:15Z"
     },
+    "0xa31fedf1c0ccfc5b8e6c8ded4d1191ce75bcf3a4": {
+      "creation_tx": "0x06b70f002dab042c3ecae21b22fd55868bd997848fd1225534761eca0c9e2be5",
+      "deployer": "0x9B85b41B05d734f72ec4242391F83D4A099929A6",
+      "high_signal": false,
+      "matched_tokens": [
+        "FUN"
+      ],
+      "name": "FUN",
+      "reported_at": "2026-12-31T02:11:29Z",
+      "signal_reason": "known/repeat ZKX/FUN copycat deployer",
+      "symbol": "FUN",
+      "timestamp": "2026-12-31T02:09:55Z"
+    },
     "0xa39e9e48085b8742bd60db2ff94660b251ba2bb1": {
       "creation_tx": "0x03c7cc2d2d02f76a022d11163b073d9161a2da1536c930e8a7ecfc6e98635cee",
       "deployer": "0x3855EBa4F6D66318b3DDad74B9180e4D73B8156a",
@@ -15165,6 +15226,19 @@
       "signal_reason": "known/repeat ZKX copycat deployer",
       "symbol": "ZKX",
       "timestamp": "2026-12-22T10:16:05Z"
+    },
+    "0xde2cfa11bdee0d8effd6501d2a0b3f0951b66b24": {
+      "creation_tx": "0xd092c73dcec3596e3bc681de33ce1766c279ed0bb14c8fe681c1d505eb0001a8",
+      "deployer": "0x9B85b41B05d734f72ec4242391F83D4A099929A6",
+      "high_signal": false,
+      "matched_tokens": [
+        "FUN"
+      ],
+      "name": "FUN",
+      "reported_at": "2026-12-31T02:11:29Z",
+      "signal_reason": "known/repeat ZKX/FUN copycat deployer",
+      "symbol": "FUN",
+      "timestamp": "2026-12-31T02:10:25Z"
     },
     "0xde4e957e8b66a60f41a8228a20c12389d686ce51": {
       "creation_tx": "0xd275d5f90e9d000e9b244a1e37a849a01481c47de1bcb8b769efc465fd9b8ba2",
@@ -24422,6 +24496,18 @@
       "timestamp": "2024-09-05T02:07:45Z",
       "to": "0xF33276677d365D00f29E746DD7bf3f02402610Bc"
     },
+    "0xa31fedf1c0ccfc5b8e6c8ded4d1191ce75bcf3a4": {
+      "address": "0xa31feDf1C0ccFc5B8e6c8deD4d1191cE75bcf3A4",
+      "creation_tx": "0x06b70f002dab042c3ecae21b22fd55868bd997848fd1225534761eca0c9e2be5",
+      "deployer": "0x9B85b41B05d734f72ec4242391F83D4A099929A6",
+      "deployment_type": "factory (0x8e14d787bdbd70a681ba4caab006741c17838670 / 0x209edd3b)",
+      "method": "0x209edd3b",
+      "name": "FUN",
+      "source": "factory_calldata",
+      "symbol": "FUN",
+      "timestamp": "2026-12-31T02:09:55Z",
+      "to": "0x8e14d787bdbd70a681ba4caab006741c17838670"
+    },
     "0xa39e9e48085b8742bd60db2ff94660b251ba2bb1": {
       "address": "0xA39e9e48085b8742BD60DB2fF94660B251BA2bb1",
       "creation_tx": "0x03c7cc2d2d02f76a022d11163b073d9161a2da1536c930e8a7ecfc6e98635cee",
@@ -27358,6 +27444,18 @@
       "timestamp": "2026-12-22T10:16:05Z",
       "to": "0xce8ed4433a616B8457fea0Ce16AB4220004BDbE7"
     },
+    "0xde2cfa11bdee0d8effd6501d2a0b3f0951b66b24": {
+      "address": "0xDE2cfa11Bdee0d8EffD6501D2A0B3F0951B66b24",
+      "creation_tx": "0xd092c73dcec3596e3bc681de33ce1766c279ed0bb14c8fe681c1d505eb0001a8",
+      "deployer": "0x9B85b41B05d734f72ec4242391F83D4A099929A6",
+      "deployment_type": "factory (0x8e14d787bdbd70a681ba4caab006741c17838670 / 0x209edd3b)",
+      "method": "0x209edd3b",
+      "name": "FUN",
+      "source": "factory_calldata",
+      "symbol": "FUN",
+      "timestamp": "2026-12-31T02:10:25Z",
+      "to": "0x8e14d787bdbd70a681ba4caab006741c17838670"
+    },
     "0xde3b789eba0cb0aaac0b90f84079a41ea6caf8b1": {
       "address": "0xDE3B789ebA0cB0aaac0b90F84079A41EA6CAF8b1",
       "creation_tx": "0xbe0c50bc4edbc1047f916681d2a2d13b6f5c1991ab80720b20a218dff4185e6d",
@@ -29239,6 +29337,18 @@
       "timestamp": "",
       "to": "0x8e14d787bdbd70a681ba4caab006741c17838670"
     },
+    "factory-tx:0xdb64601e61f1f073f50e2d6264c272e7cfc6c1fb788aeac0eb6af8d6b05fc9f6": {
+      "address": "factory-tx:0xdb64601e61f1f073f50e2d6264c272e7cfc6c1fb788aeac0eb6af8d6b05fc9f6",
+      "creation_tx": "0xdb64601e61f1f073f50e2d6264c272e7cfc6c1fb788aeac0eb6af8d6b05fc9f6",
+      "deployer": "0x9B85b41B05d734f72ec4242391F83D4A099929A6",
+      "deployment_type": "factory (0x8e14d787bdbd70a681ba4caab006741c17838670 / 0x209edd3b)",
+      "method": "0x209edd3b",
+      "name": "FUN",
+      "source": "factory_calldata",
+      "symbol": "FUN",
+      "timestamp": "",
+      "to": "0x8e14d787bdbd70a681ba4caab006741c17838670"
+    },
     "factory-tx:0xea9dbe9448e93fb6aa3d442d87293bea3e5bfc4e5a94e747fc130728fa8497db": {
       "address": "factory-tx:0xea9dbe9448e93fb6aa3d442d87293bea3e5bfc4e5a94e747fc130728fa8497db",
       "creation_tx": "0xea9dbe9448e93fb6aa3d442d87293bea3e5bfc4e5a94e747fc130728fa8497db",
@@ -29326,7 +29436,7 @@
     "0x775160b6462c3e2e83cfffaa75f4c701a9b9cea9": "0xfc2622a6a8160932176e7723c23b7c821564421cb2b57eb82639dd86f50e91d4",
     "0x78e7715c1f29c12fbb93779d6d0790f8a46d2cdb": "0xc8872991fbc51631d4c211f0d20fdc9063f119bfeddcda45b42d996048f7bb47",
     "0x7b4425df3d81576a420ce39b6c096c6cf26ecacc": "0xb18289df5e54ef1b171e92c929f2a1a8266da01ad9b6b15abe0a878489f3a9a9",
-    "0xa6e0deb6e3952ef758d4516bfa3ff15a95728d13": "0x742eb160c11c3548cb31a7a0376267250e172bac24769a1240934c6fe444d9df",
+    "0xa6e0deb6e3952ef758d4516bfa3ff15a95728d13": "0xfc0dee804bb048d1c416adc4f6311d0e7e5cb24b20f9176d9583f3baad857a91",
     "0xac20f636dffcc164106aca3af987c5411f374645": "0xf3abd71fbd3778211ab7b66c8952cecacefb9f57948a71ec656b77bf2a9620f1",
     "0xb39726a78c3bc336a0607137c67ecb66496ee111": "0x44316c12095029f2b1958972592acb2f68f13391a19cb684f97d8a2ed3c751a4",
     "0xc4459301147058872013f34e2ada930e7217543b": "0xf8a46d9de57e3db3d632f0cf4c32c9b8161279c871f9e7a788bed138b8c0f7b2",
