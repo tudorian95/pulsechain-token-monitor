@@ -525,6 +525,14 @@
         }
       ]
     },
+    "0x10d019cb71d51c97e04508a4e0f164fc9a48c66f3aaaf19fcf5d31724d685371": {
+      "created_contract": null,
+      "from": {
+        "hash": "0x9B85b41B05d734f72ec4242391F83D4A099929A6"
+      },
+      "timestamp": null,
+      "token_transfers": []
+    },
     "0x11288bce5e2b72a50ba84f7a8b380420821db3ee98bc98095d177a71f01beb7b": {
       "created_contract": null,
       "from": {
@@ -8010,7 +8018,7 @@
       "reason": "repeat ZKX/FUN copycat deployer"
     }
   },
-  "last_factory_tx": "0xe348c8aee1dba9d87b54c9f93c2ec34ea8829ee1defa06cb3769974997dee124",
+  "last_factory_tx": "0x10d019cb71d51c97e04508a4e0f164fc9a48c66f3aaaf19fcf5d31724d685371",
   "last_v3_lp_tx": "0x7201029f3ae5fc04fac4bd2a2fce8d0538151595fdabb17972b2993884de6c20",
   "reported_launch_alerts": {},
   "reported_tokens": {
@@ -11968,6 +11976,19 @@
       "signal_reason": "known/repeat ZKX/FUN copycat deployer",
       "symbol": "FUN",
       "timestamp": "2026-12-30T23:11:55Z"
+    },
+    "0x844d374dcd98a3b24353f2af0a19b9f1b8edb7d0": {
+      "creation_tx": "0x10d019cb71d51c97e04508a4e0f164fc9a48c66f3aaaf19fcf5d31724d685371",
+      "deployer": "0x9B85b41B05d734f72ec4242391F83D4A099929A6",
+      "high_signal": false,
+      "matched_tokens": [
+        "FUN"
+      ],
+      "name": "FUN",
+      "reported_at": "2026-12-31T02:03:25Z",
+      "signal_reason": "low-signal / unrelated copycat",
+      "symbol": "FUN",
+      "timestamp": "2026-12-31T02:02:35Z"
     },
     "0x849ebe60595d234e8f8bfe107d070144aed161ed": {
       "creation_tx": "0xa91d886ba2c546c28f3fc91d1023064fd9d54e36f6c69026a9ea1e73c9cac2b0",
@@ -22552,6 +22573,17 @@
       "timestamp": "2026-12-30T23:11:55Z",
       "to": "0x6f2AE8dB7709E4AA2f981680a9c2aC999BCf8BE9"
     },
+    "0x844d374dcd98a3b24353f2af0a19b9f1b8edb7d0": {
+      "address": "0x844d374dcD98a3B24353f2AF0A19b9f1B8edB7D0",
+      "creation_tx": "0x10d019cb71d51c97e04508a4e0f164fc9a48c66f3aaaf19fcf5d31724d685371",
+      "deployer": "0x9B85b41B05d734f72ec4242391F83D4A099929A6",
+      "deployment_type": "factory (0x8e14d787bdbd70A681ba4CAab006741c17838670, method=0x209edd3b)",
+      "method": "0x209edd3b",
+      "name": "FUN",
+      "symbol": "FUN",
+      "timestamp": "2026-12-31T02:02:35Z",
+      "to": "0x8e14d787bdbd70A681ba4CAab006741c17838670"
+    },
     "0x849ebe60595d234e8f8bfe107d070144aed161ed": {
       "address": "0x849eBE60595d234e8F8bfE107D070144aED161ed",
       "creation_tx": "0xa91d886ba2c546c28f3fc91d1023064fd9d54e36f6c69026a9ea1e73c9cac2b0",
@@ -28630,6 +28662,18 @@
       "timestamp": "",
       "to": "0x8e14d787bdbd70a681ba4caab006741c17838670"
     },
+    "factory-tx:0x10d019cb71d51c97e04508a4e0f164fc9a48c66f3aaaf19fcf5d31724d685371": {
+      "address": "factory-tx:0x10d019cb71d51c97e04508a4e0f164fc9a48c66f3aaaf19fcf5d31724d685371",
+      "creation_tx": "0x10d019cb71d51c97e04508a4e0f164fc9a48c66f3aaaf19fcf5d31724d685371",
+      "deployer": "0x9B85b41B05d734f72ec4242391F83D4A099929A6",
+      "deployment_type": "factory (0x8e14d787bdbd70a681ba4caab006741c17838670 / 0x209edd3b)",
+      "method": "0x209edd3b",
+      "name": "FUN",
+      "source": "factory_calldata",
+      "symbol": "FUN",
+      "timestamp": "",
+      "to": "0x8e14d787bdbd70a681ba4caab006741c17838670"
+    },
     "factory-tx:0x1947d744ef160a64f28338c89dc0dc4d17b8bd24e4fb5bfb5a0040d0e5480931": {
       "address": "factory-tx:0x1947d744ef160a64f28338c89dc0dc4d17b8bd24e4fb5bfb5a0040d0e5480931",
       "creation_tx": "0x1947d744ef160a64f28338c89dc0dc4d17b8bd24e4fb5bfb5a0040d0e5480931",
@@ -28880,7 +28924,7 @@
     "0xc941a96e0835d395b0ef19c4bc94312068f58361": "0x3087ebae1d300828095e2065114bc8ebe6d374988a9b55e0b3531a06706b074b",
     "0xd3824259aa0616f50635e84f52562836c3192611": "0x973c5ad0970b9c69df5d5355d5a21e32af7f50e8cc8f3e4f2db1b77527507970",
     "0xd79ee932cae422adb5df10ac5590d8205de63395": "0xc4f46a2d2bfe000529bf4f7b07a4137332610efac9c7229342aefd99f1fd0da9",
-    "0xd81aad0c4e1e7a38257339f1abf62b7162bba8de": "0x4eaa90acbc230c86c8a98a669e033f28d9a808bb04abd2b9764c0d597897d896",
+    "0xd81aad0c4e1e7a38257339f1abf62b7162bba8de": "0xb5341e8c103d75dbefd3fe3d71cc771ff26fc5a1b7f97c9d96eea475f3208646",
     "0xd9316bf13f2d436337ee9645968b84bcde05dfa2": "0x44872cf7c608cdfaac5ae1280dae070127dec5056960d2efe042c12ac96088b8",
     "0xdb8aa76f4b32ed107d47983261f91178feeafc0c": "0xa11c84235c56324d2fdeab035952f526d397383a7c7754e418af9a13b0fa0f60",
     "0xdf4cdb4d01df387cce9682e765dca1412e1b6301": "0xfb5b29124256e78a69e4c475e915e3f346e7f543b006c33213aba4e220e62d8f",
