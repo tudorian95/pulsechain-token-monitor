@@ -28,6 +28,43 @@ CONFIG_PATH = os.environ.get("MONITOR_CONFIG_PATH") or os.path.join(BASE_DIR, "p
 
 LAUNCHPAD_FACTORY = "0x8e14d787bdbd70a681ba4caab006741c17838670"
 LAUNCHPAD_METHOD = "0x209edd3b"
+KNOWN_FACTORY_ADMIN_SELECTORS = {
+    "0x8456cb59": "pause()",
+    "0x3f4ba83a": "unpause()",
+    "0xf2fde38b": "transferOwnership(address)",
+    "0x715018a6": "renounceOwnership()",
+}
+
+
+def describe_factory_admin_method(tx, detail=None):
+    """Return (method_label, selector, detail_label) for a Launchpad Factory call."""
+    raw_input = ((detail or {}).get("raw_input") or (tx or {}).get("raw_input") or "").strip()
+    sel = raw_input[:10].lower() if raw_input.lower().startswith("0x") and len(raw_input) >= 10 else ""
+    decoded = (detail or {}).get("decoded_input") or (tx or {}).get("decoded_input") or {}
+    decoded_call = (decoded.get("method_call") or "").strip()
+    raw_method = ((detail or {}).get("method") or (tx or {}).get("method") or "").strip()
+
+    if decoded_call:
+        method_label = decoded_call
+    elif raw_method and not raw_method.lower().startswith("0x"):
+        method_label = raw_method
+    elif sel in KNOWN_FACTORY_ADMIN_SELECTORS:
+        method_label = KNOWN_FACTORY_ADMIN_SELECTORS[sel]
+    elif raw_method:
+        method_label = raw_method
+    elif sel:
+        method_label = sel
+    else:
+        method_label = "unknown"
+
+    detail_label = (
+        f"{method_label} ({sel})"
+        if (sel and sel not in method_label.lower())
+        else method_label
+    )
+    return method_label, sel, detail_label
+
+
 ZKX_BASELINE_TS = "2026-12-21T09:43:00Z"
 TOKEN_BASELINE_TS = ZKX_BASELINE_TS
 
@@ -1327,6 +1364,8 @@ def scan_wallet_for_creations(addr, label, baseline_tx, baseline_ts, watermark_t
             to_h = ((to or {}).get("hash") or "").lower()
             tx_types = tx.get("tx_types") or []
             method = (tx.get("method") or "").lower()
+            raw_input = tx.get("raw_input") or ""
+            selector = raw_input[:10].lower() if raw_input.lower().startswith("0x") and len(raw_input) >= 10 else ""
             val_raw = tx.get("value") or "0"
             try:
                 val_int = int(val_raw)
@@ -1369,18 +1408,22 @@ def scan_wallet_for_creations(addr, label, baseline_tx, baseline_ts, watermark_t
                 or "contract_creation" in tx_types
                 or "token_creation" in tx_types
             )
-            is_launchpad_call = (to_h == LAUNCHPAD_FACTORY) or (method == LAUNCHPAD_METHOD)
+            is_launchpad_creation = (method == LAUNCHPAD_METHOD) or (selector == LAUNCHPAD_METHOD)
+            is_launchpad_other = (to_h == LAUNCHPAD_FACTORY) and not is_launchpad_creation
             is_possible_factory = (
                 "contract_call" in tx_types and "token_transfer" in tx_types
             )
 
-            if not (is_direct_creation or is_launchpad_call or is_possible_factory):
+            if not (is_direct_creation or is_launchpad_creation or is_launchpad_other or is_possible_factory):
                 continue
 
             created_token_addr = ((tx.get("created_contract") or {}).get("hash") or "")
             token_name = ""
             token_symbol = ""
             dep_type = ""
+            event_type = "creation"
+            admin_method = ""
+            admin_selector = ""
             confirmed = False
 
             if is_direct_creation:
@@ -1394,10 +1437,10 @@ def scan_wallet_for_creations(addr, label, baseline_tx, baseline_ts, watermark_t
                         token_symbol = tok.get("symbol") or ""
                     except Exception:
                         pass
-            elif is_launchpad_call:
+            elif is_launchpad_creation:
                 confirmed = True
-                dep_type = f"factory ({LAUNCHPAD_FACTORY} / {LAUNCHPAD_METHOD})"
-                d_name, d_sym, _ = decode_factory_0x209edd3b(tx.get("raw_input") or "")
+                dep_type = f"factory ({to_h or LAUNCHPAD_FACTORY} / {LAUNCHPAD_METHOD})"
+                d_name, d_sym, _ = decode_factory_0x209edd3b(raw_input)
                 token_name = d_name
                 token_symbol = d_sym
                 try:
@@ -1413,6 +1456,34 @@ def scan_wallet_for_creations(addr, label, baseline_tx, baseline_ts, watermark_t
                             break
                 except Exception:
                     pass
+            elif is_launchpad_other:
+                detail = None
+                try:
+                    detail = api_get(f"/transactions/{tx_hash}")
+                except Exception:
+                    pass
+                for tt in (detail or tx).get("token_transfers") or []:
+                    tt_from = ((tt.get("from") or {}).get("hash") or "").lower()
+                    tt_type = (tt.get("type") or "").lower()
+                    tok = tt.get("token") or {}
+                    if tt_from == ZERO_ADDR or tt_type == "token_minting":
+                        created_token_addr = tok.get("address") or created_token_addr
+                        token_name = tok.get("name") or token_name
+                        token_symbol = tok.get("symbol") or token_symbol
+                        break
+                _, _, detail_label = describe_factory_admin_method(tx, detail)
+                if created_token_addr:
+                    confirmed = True
+                    event_type = "creation"
+                    dep_type = f"factory ({LAUNCHPAD_FACTORY} / {detail_label})"
+                else:
+                    confirmed = True
+                    event_type = "factory_admin"
+                    admin_method, admin_selector, admin_detail = describe_factory_admin_method(tx, detail)
+                    created_token_addr = LAUNCHPAD_FACTORY
+                    token_name = f"Factory Admin: {admin_method}"
+                    token_symbol = "ADMIN"
+                    dep_type = f"factory admin ({LAUNCHPAD_FACTORY} / {admin_detail})"
             elif is_possible_factory:
                 try:
                     detail = api_get(f"/transactions/{tx_hash}")
@@ -1436,24 +1507,28 @@ def scan_wallet_for_creations(addr, label, baseline_tx, baseline_ts, watermark_t
             if not confirmed:
                 continue
 
-            if created_token_addr and created_token_addr.lower() in seen_zkx_tokens:
+            if event_type != "factory_admin" and created_token_addr and created_token_addr.lower() in seen_zkx_tokens:
                 # Merge watched-wallet label into the Check 1 ZKX finding to avoid duplicates
                 seen_zkx_tokens[created_token_addr.lower()]["watched_wallet_match"] = label
                 continue
 
-            creations.append(
-                {
-                    "token_address": created_token_addr or "(contract creation / check tx)",
-                    "name": token_name or "(unknown)",
-                    "symbol": token_symbol or "(unknown)",
-                    "creation_tx": tx_hash,
-                    "timestamp": tx_ts or "(pending/null)",
-                    "deployer": frm.get("hash") or addr,
-                    "wallet_label": label,
-                    "depth": depth,
-                    "deployment_type": dep_type,
-                }
-            )
+            entry = {
+                "token_address": created_token_addr or "(contract creation / check tx)",
+                "name": token_name or "(unknown)",
+                "symbol": token_symbol or "(unknown)",
+                "creation_tx": tx_hash,
+                "timestamp": tx_ts or "(pending/null)",
+                "deployer": frm.get("hash") or addr,
+                "wallet_label": label,
+                "depth": depth,
+                "deployment_type": dep_type,
+                "event_type": event_type,
+            }
+            if event_type == "factory_admin":
+                entry["admin_method"] = admin_method
+                entry["admin_selector"] = admin_selector
+                entry["target_contract"] = LAUNCHPAD_FACTORY
+            creations.append(entry)
 
         if hit_stop or not npp:
             break
@@ -2336,11 +2411,15 @@ def run_scan(state, update_cache_only=False, high_signal_only=True, mark_seen_mo
         for cr in new_wallet_creations:
             tx_h = (cr.get("creation_tx") or "").lower()
             if tx_h:
-                reported_creations[tx_h] = {
+                rec = {
                     "reported_at": now_iso,
                     "token_address": cr.get("token_address"),
                     "wallet_label": cr.get("wallet_label"),
                 }
+                if cr.get("event_type") == "factory_admin":
+                    rec["event_type"] = "factory_admin"
+                    rec["admin_method"] = cr.get("admin_method")
+                reported_creations[tx_h] = rec
 
     summary["known_spam_deployers_total"] = len(known_spam_deployers)
     return alert_tokens, new_wallet_creations, launch_alerts, summary
@@ -2357,6 +2436,8 @@ def token_quick_links(addr):
 
 def format_report(new_tokens, new_wallet_creations, summary, launch_alerts=None, include_stats=False):
     launch_alerts = launch_alerts or []
+    wallet_token_creations = [cr for cr in new_wallet_creations if cr.get("event_type") != "factory_admin"]
+    factory_admin_actions = [cr for cr in new_wallet_creations if cr.get("event_type") == "factory_admin"]
     lines = []
     suppressed = summary.get("suppressed_count", 0)
     if not new_tokens and not new_wallet_creations and not launch_alerts:
@@ -2378,11 +2459,14 @@ def format_report(new_tokens, new_wallet_creations, summary, launch_alerts=None,
         return "\n".join(lines)
 
     label_prefix = "high-signal " if summary.get("high_signal_only", True) else ""
-    lines.append(
+    header = (
         f"PulseChain Monitor Alert: {len(launch_alerts)} launch confirmation/warning(s), "
         f"{len(new_tokens)} new {label_prefix}ZKX/FUN token(s), "
-        f"{len(new_wallet_creations)} watched-wallet/child token creation(s)"
+        f"{len(wallet_token_creations)} watched-wallet/child token creation(s)"
     )
+    if factory_admin_actions:
+        header += f", {len(factory_admin_actions)} factory admin action(s)"
+    lines.append(header)
     if suppressed:
         lines.append(f"(Filtered out {suppressed} low-signal / spam ZKX/FUN copycat token(s).)")
     lines.append("")
@@ -2427,9 +2511,9 @@ def format_report(new_tokens, new_wallet_creations, summary, launch_alerts=None,
             lines.append(f"   - Sources: {', '.join(tok.get('sources') or [])}")
         lines.append("")
 
-    if new_wallet_creations:
+    if wallet_token_creations:
         lines.append("## Watched-Wallet / Child-EOA Token & Contract Creations")
-        for i, cr in enumerate(new_wallet_creations, 1):
+        for i, cr in enumerate(wallet_token_creations, 1):
             scan_url, pulsex_url = token_quick_links(cr.get("token_address"))
             lines.append(f"{i}. **{cr.get('name')}** ({cr.get('symbol')}) — {cr.get('wallet_label')}")
             lines.append(f"   - Token/Contract: `{cr.get('token_address')}`")
@@ -2440,6 +2524,20 @@ def format_report(new_tokens, new_wallet_creations, summary, launch_alerts=None,
             if scan_url:
                 lines.append(f"   - PulseScan: {scan_url}")
                 lines.append(f"   - PulseX: {pulsex_url}")
+        lines.append("")
+
+    if factory_admin_actions:
+        lines.append("## Liberty Launchpad Factory Admin Actions")
+        for i, act in enumerate(factory_admin_actions, 1):
+            tx_h = act.get("creation_tx") or ""
+            lines.append(f"{i}. **[FACTORY ADMIN] {act.get('admin_method') or act.get('name')}** — {act.get('wallet_label')}")
+            lines.append(f"   - Factory Contract: `{act.get('target_contract') or act.get('token_address')}`")
+            lines.append(f"   - Caller: `{act.get('deployer')}`")
+            lines.append(f"   - Action: {act.get('deployment_type')}")
+            lines.append(f"   - TX: `{tx_h}`")
+            lines.append(f"   - Timestamp: `{act.get('timestamp')}`")
+            if tx_h.startswith("0x"):
+                lines.append(f"   - PulseScan TX: https://scan.pulsechain.com/tx/{tx_h}")
         lines.append("")
 
     if include_stats:
@@ -2458,13 +2556,17 @@ def format_report(new_tokens, new_wallet_creations, summary, launch_alerts=None,
 
 def format_telegram(new_tokens, new_wallet_creations, launch_alerts=None):
     launch_alerts = launch_alerts or []
+    wallet_token_creations = [cr for cr in new_wallet_creations if cr.get("event_type") != "factory_admin"]
+    factory_admin_actions = [cr for cr in new_wallet_creations if cr.get("event_type") == "factory_admin"]
     parts = []
     if launch_alerts:
         parts.append(f"{len(launch_alerts)} launch confirmation/warning(s)")
     if new_tokens:
         parts.append(f"{len(new_tokens)} ZKX/FUN")
-    if new_wallet_creations:
-        parts.append(f"{len(new_wallet_creations)} watched-wallet creation(s)")
+    if wallet_token_creations:
+        parts.append(f"{len(wallet_token_creations)} watched-wallet creation(s)")
+    if factory_admin_actions:
+        parts.append(f"{len(factory_admin_actions)} factory admin action(s)")
     header = "PulseChain Alert: " + (", ".join(parts) if parts else "no events")
     lines = [header]
 
@@ -2498,7 +2600,19 @@ def format_telegram(new_tokens, new_wallet_creations, launch_alerts=None):
             f"Rel: {trace.get('relationship', 'unknown')}"
             f"{link_block}"
         )
-    for cr in new_wallet_creations[:10]:
+    for act in factory_admin_actions[:10]:
+        tx_h = act.get("creation_tx") or ""
+        tx_link = f"\nPulseScan TX: https://scan.pulsechain.com/tx/{tx_h}" if tx_h.startswith("0x") else ""
+        lines.append(
+            f"\n[FACTORY ADMIN] {act.get('admin_method') or act.get('name')}\n"
+            f"Wallet: {act.get('wallet_label')}\n"
+            f"Contract: {act.get('target_contract') or act.get('token_address')}\n"
+            f"Action: {act.get('deployment_type')}\n"
+            f"Time: {act.get('timestamp')}\n"
+            f"TX: {tx_h}"
+            f"{tx_link}"
+        )
+    for cr in wallet_token_creations[:10]:
         scan_url, pulsex_url = token_quick_links(cr.get("token_address"))
         link_block = f"\nPulseScan: {scan_url}\nPulseX: {pulsex_url}" if scan_url else ""
         lines.append(
@@ -2615,7 +2729,7 @@ def send_telegram(text, chat_id=None):
 
 
 def run_self_test():
-    """Run 8 offline unit tests with mocked api_get (zero network or state-file writes)."""
+    """Run 10 offline unit tests with mocked api_get (zero network or state-file writes)."""
     global api_get
     orig_api_get = api_get
 
@@ -2840,7 +2954,93 @@ def run_self_test():
         assert hs8a is True and hs8b is False, f"Test 8 failed: hs8a={hs8a}, hs8b={hs8b}"
         passed += 1
 
-        print(f"SELF-TEST PASSED: {passed}/8 assertions OK (PCash contracts registered: {len(PCASH_CONTRACTS)}, watched wallets: {len(WATCHED_WALLETS)}).")
+        # 9. Non-creation Launchpad Factory calls (decoded pause() and undecoded unpause()) -> factory_admin actions
+        w9 = "0xdf4cdb4d01df387cce9682e765dca1412e1b6301"
+        tx9_pause = "0x9999000000000000000000000000000000000000000000000000000000000001"
+        tx9_unpause = "0x9999000000000000000000000000000000000000000000000000000000000002"
+        api_get = _make_mock({
+            f"/addresses/{w9}/transactions": {"items": [
+                {
+                    "hash": tx9_pause,
+                    "timestamp": "2027-01-01T03:50:35Z",
+                    "from": {"hash": w9, "is_contract": False},
+                    "to": {"hash": LAUNCHPAD_FACTORY, "is_contract": True},
+                    "tx_types": ["contract_call"],
+                    "method": "pause",
+                    "raw_input": "0x8456cb59",
+                    "value": "0",
+                },
+                {
+                    "hash": tx9_unpause,
+                    "timestamp": "2027-01-01T03:55:00Z",
+                    "from": {"hash": w9, "is_contract": False},
+                    "to": {"hash": LAUNCHPAD_FACTORY, "is_contract": True},
+                    "tx_types": ["contract_call"],
+                    "method": "",
+                    "raw_input": "0x3f4ba83a",
+                    "value": "0",
+                },
+            ]},
+            f"/transactions/{tx9_pause}": {
+                "decoded_input": {"method_call": "pause()"},
+                "method": "pause",
+                "raw_input": "0x8456cb59",
+                "token_transfers": [],
+            },
+            f"/transactions/{tx9_unpause}": {
+                "decoded_input": None,
+                "method": "",
+                "raw_input": "0x3f4ba83a",
+                "token_transfers": [],
+            },
+        })
+        found9, _ = scan_wallet_for_creations(
+            w9, "Liberty Launchpad Factory Deployer", "", "2027-01-01T00:00:00Z", "", 0, {}, {}, {}, {}, {}
+        )
+        assert len(found9) == 2, f"Test 9 count failed: {found9}"
+        assert all(ev.get("event_type") == "factory_admin" for ev in found9), f"Test 9 event_type failed: {found9}"
+        assert [ev.get("admin_method") for ev in found9] == ["pause()", "unpause()"], f"Test 9 methods failed: {found9}"
+        for ev in found9:
+            vals = [str(v) for v in ev.values()]
+            assert "(unknown)" not in vals and "(contract creation / check tx)" not in vals, f"Test 9 bad placeholders: {ev}"
+        rep9 = format_report([], found9, {"high_signal_only": True, "suppressed_count": 0})
+        assert "## Liberty Launchpad Factory Admin Actions" in rep9, f"Test 9 report header missing: {rep9}"
+        assert "[FACTORY ADMIN]" in rep9 and "scan.pulsechain.com/tx/" in rep9 and "factory admin action(s)" in rep9, f"Test 9 report content failed: {rep9}"
+        assert "app.pulsex.com/swap" not in rep9 and "Watched-Wallet / Child-EOA Token & Contract Creations" not in rep9, f"Test 9 report leak: {rep9}"
+        tg9 = format_telegram([], found9)
+        assert "[FACTORY ADMIN]" in tg9 and "factory admin action(s)" in tg9 and "scan.pulsechain.com/tx/" in tg9, f"Test 9 TG failed: {tg9}"
+        assert "app.pulsex.com/swap" not in tg9 and "[WATCHED]" not in tg9, f"Test 9 TG leak: {tg9}"
+        passed += 1
+
+        # 10. Regression: actual 0x209edd3b factory token creation stays a creation with token/PulseX links
+        tx10 = "0x1010000000000000000000000000000000000000000000000000000000000001"
+        tok10 = "0x1010101010101010101010101010101010101010"
+        api_get = _make_mock({
+            f"/addresses/{w9}/transactions": {"items": [{
+                "hash": tx10,
+                "timestamp": "2027-01-01T04:00:00Z",
+                "from": {"hash": w9, "is_contract": False},
+                "to": {"hash": LAUNCHPAD_FACTORY, "is_contract": True},
+                "tx_types": ["contract_call", "token_transfer"],
+                "method": LAUNCHPAD_METHOD,
+                "raw_input": LAUNCHPAD_METHOD + "0" * 64,
+                "value": "0",
+            }]},
+            f"/transactions/{tx10}": {
+                "token_transfers": [
+                    {**_tt(tok10, "Launch FUN", "LFUN", ZERO_ADDR, w9, 1_000_000, tx10, "2027-01-01T04:00:00Z"), "type": "token_minting"}
+                ],
+            },
+        })
+        found10, _ = scan_wallet_for_creations(
+            w9, "Liberty Launchpad Factory Deployer", "", "2027-01-01T00:00:00Z", "", 0, {}, {}, {}, {}, {}
+        )
+        assert len(found10) == 1 and found10[0]["event_type"] == "creation" and found10[0]["token_address"].lower() == tok10, f"Test 10 failed: {found10}"
+        tg10 = format_telegram([], found10)
+        assert "[WATCHED]" in tg10 and f"scan.pulsechain.com/token/{tok10}" in tg10 and f"app.pulsex.com/swap?outputCurrency={tok10}" in tg10, f"Test 10 TG failed: {tg10}"
+        passed += 1
+
+        print(f"SELF-TEST PASSED: {passed}/10 assertions OK (PCash contracts registered: {len(PCASH_CONTRACTS)}, watched wallets: {len(WATCHED_WALLETS)}).")
         return 0
     finally:
         api_get = orig_api_get
