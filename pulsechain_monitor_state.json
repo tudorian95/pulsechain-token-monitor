@@ -8542,7 +8542,7 @@
     }
   },
   "last_factory_tx": "0x57f3668f5d022802d123b35a0bf63815bfe74c1e3d5a5c40b23aadc31759c676",
-  "last_v3_lp_tx": "0x02e8e02aaec67a8d7a68e4af8f50e6112bd49d735ab533988f6f74c91e020f5a",
+  "last_v3_lp_tx": "0x891ce19e5fd68ebcb215ef555c754bef22a64d0e14b254583c1aaf7328e3be9d",
   "reported_launch_alerts": {
     "c941_dump|0x32f73646e388cdce34d2325e585af199814e31ace42bae3e11538630f4909b15": {
       "category": "suspect_twin_dump_warning",
