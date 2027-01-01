@@ -8534,7 +8534,7 @@
       "reason": "repeat ZKX/FUN copycat deployer"
     }
   },
-  "last_factory_tx": "0xaebc64f35bc07d3758a954f4df16b71c3e6a6d8b599f76456fc6add4e4a32738",
+  "last_factory_tx": "0x57f3668f5d022802d123b35a0bf63815bfe74c1e3d5a5c40b23aadc31759c676",
   "last_v3_lp_tx": "0x54e6cefe55c75469de75e247e95d1dc53353729e51252e22b7a18f9999388b71",
   "reported_launch_alerts": {
     "c941_dump|0x32f73646e388cdce34d2325e585af199814e31ace42bae3e11538630f4909b15": {
@@ -16735,7 +16735,13 @@
       "timestamp": "2026-12-23T03:49:05Z"
     }
   },
-  "reported_wallet_creations": {},
+  "reported_wallet_creations": {
+    "0x57f3668f5d022802d123b35a0bf63815bfe74c1e3d5a5c40b23aadc31759c676": {
+      "reported_at": "2027-01-01T03:51:00Z",
+      "token_address": "(contract creation / check tx)",
+      "wallet_label": "Liberty Launchpad Factory Deployer"
+    }
+  },
   "token_cache": {
     "0x0000000000664ceffed39244a8312bd895470803": {
       "address": "0x0000000000664ceffed39244a8312bD895470803",
@@ -30163,7 +30169,7 @@
     "0xd81aad0c4e1e7a38257339f1abf62b7162bba8de": "0x7887965732b13705824ec669b0fe04f21455d3d4dcdbedffa617bd51d4c83262",
     "0xd9316bf13f2d436337ee9645968b84bcde05dfa2": "0x44872cf7c608cdfaac5ae1280dae070127dec5056960d2efe042c12ac96088b8",
     "0xdb8aa76f4b32ed107d47983261f91178feeafc0c": "0xa11c84235c56324d2fdeab035952f526d397383a7c7754e418af9a13b0fa0f60",
-    "0xdf4cdb4d01df387cce9682e765dca1412e1b6301": "0xfb5b29124256e78a69e4c475e915e3f346e7f543b006c33213aba4e220e62d8f",
+    "0xdf4cdb4d01df387cce9682e765dca1412e1b6301": "0x57f3668f5d022802d123b35a0bf63815bfe74c1e3d5a5c40b23aadc31759c676",
     "0xe6f549822cab7f003202c73e61e62c0c25c23868": "0xfef690004207d0083c7e2cd0437a212e879a5a17fd44fd3226649a662d9e3be1"
   }
 }
